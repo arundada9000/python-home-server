@@ -4,7 +4,7 @@
 
 ### A modern, self-hosted file manager & server for your local network
 
-**by [Arun Neupane](https://github.com/arundada9000) - CTO & Lead Architect, [Sajilo Digital Pvt. Ltd.](https://sajilodigital.com.np)**
+**by [Arun Neupane](https://github.com/arundada9000)**
 
 ![Python](https://img.shields.io/badge/Python-3.7%2B-3776AB?logo=python&logoColor=white)
 ![Server](https://img.shields.io/badge/http.server-native-important)
@@ -243,9 +243,9 @@ WebSocket (`ws://<host>:4143`) - real-time rooms for shared canvases & scratchpa
 
 **Arun Neupane** - `@arundada9000`
 
-- **Role:** CTO & Lead Architect, [Sajilo Digital Pvt. Ltd.](https://sajilodigital.com.np) - Frontend Developer
+- **Role:** Full-stack developer
 - **Location:** Butwal, Lumbini, Nepal
-- **Website:** [arunneupane.vercel.app](https://arunneupane.vercel.app)
+- **Website:** [arundada9000.vercel.app](https://arundada9000.vercel.app)
 - **Email:** [arunneupane0000@gmail.com](mailto:arunneupane0000@gmail.com)
 - **GitHub:** [github.com/arundada9000](https://github.com/arundada9000)
 - **LinkedIn:** [linkedin.com/in/arundada9000](https://www.linkedin.com/in/arundada9000)
