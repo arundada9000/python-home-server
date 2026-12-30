@@ -243,7 +243,7 @@ WebSocket (`ws://<host>:4143`) - real-time rooms for shared canvases & scratchpa
 
 **Arun Neupane** - `@arundada9000`
 
-- **Role:** Full-stack developer
+- **Role:** Frontend developer and UI/UX designer
 - **Location:** Butwal, Lumbini, Nepal
 - **Website:** [arundada9000.vercel.app](https://arundada9000.vercel.app)
 - **Email:** [arunneupane0000@gmail.com](mailto:arunneupane0000@gmail.com)
