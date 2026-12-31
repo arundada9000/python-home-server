@@ -24,16 +24,7 @@ data/*
 
 # -- User-uploaded content (Home) ------------------------
 Home/*
-!Home/Portal.html
-!Home/Commands.html
-!Home/Todo.html
-!Home/Dashboard.json
 !Home/useful-info
-!Home/commands
-!Home/server-icons
-Home/.recycle_bin/
-Home/.collaborative/
-Home/qr.png
 
 # -- My own to-do list -----------------------------------
 to-do.txt
