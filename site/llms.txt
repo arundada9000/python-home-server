@@ -1,0 +1,30 @@
+# SajiloCloud
+
+> SajiloCloud is a file manager and shared space for one home or office network. One computer runs it, and every phone, tablet and computer on the same Wi-Fi opens it in a browser to share files, notes, drawings, chores and links. It works without the internet and has no accounts. Made by Arun Neupane (arundada9000), a frontend developer and UI/UX designer in Kirtipur, Kathmandu, Nepal.
+
+Licence: proprietary. The source is public to read, but any use needs written permission from Arun Neupane (arunneupane0000@gmail.com).
+
+## Pages
+
+- [Guide](https://arundada9000.github.io/python-home-server/help/): every feature, shortcut and gesture
+- [Developer](https://arundada9000.github.io/python-home-server/developer/): about Arun Neupane
+- [Privacy](https://arundada9000.github.io/python-home-server/privacy/): nothing is collected
+- [Terms](https://arundada9000.github.io/python-home-server/terms/): permission is required
+- [Source code](https://github.com/arundada9000/python-home-server)
+- [Arun's portfolio](https://arundada9000.vercel.app)
+
+## Articles
+
+- [Nine things in SajiloCloud that are easy to miss](https://arundada9000.github.io/python-home-server/blog/nine-things-people-miss/): Throwing a file to one person, pasting a screenshot, dragging files out to the desktop, hanging the drawing with your files, and other small things worth knowing.
+- [Send files between a phone and a computer over Wi-Fi, with no internet](https://arundada9000.github.io/python-home-server/blog/share-files-over-wifi-without-internet/): Four ways to move files across your own Wi-Fi when there is no cable and no connection, what each one is good at, and the one setting that usually breaks them.
+- [The phone can't open the server. Check these, in this order](https://arundada9000.github.io/python-home-server/blog/phone-cant-open-the-server/): A short checklist for when a home server works on its own computer and nowhere else. Address, port, Windows Firewall, router isolation and .local names.
+- [Why our file manager looks like a washing line](https://arundada9000.github.io/python-home-server/blog/why-a-washing-line/): The story behind SajiloCloud's design. Rooftops, pegs, woven bags, water tanks, and why a local network is already a rope between houses.
+- [How two people can type in one note without losing a word](https://arundada9000.github.io/python-home-server/blog/two-people-one-note/): What happens when two people edit the same text at the same moment, explained with a shopping list, and how SajiloCloud's shared note keeps both edits.
+- [Back up your phone's photos without paying for cloud storage](https://arundada9000.github.io/python-home-server/blog/back-up-phone-photos-without-the-cloud/): A monthly habit that copies photos from a phone to a computer over your own Wi-Fi, how to check it worked before deleting anything, and why you want a second copy.
+- [Turn on HTTPS at home, with no domain name](https://arundada9000.github.io/python-home-server/blog/https-on-a-home-network/): Use mkcert to give a home server a certificate your own devices trust, so browsers allow installing the app, working offline and notifications.
+- [Is a home file server safe? What it protects, and what it doesn't](https://arundada9000.github.io/python-home-server/blog/is-a-home-file-server-safe/): An honest look at who can see files on a local server, what the admin key does, why you shouldn't forward the port, and how to protect a laptop that could be stolen.
+- [Turn an old laptop into a home server that survives a power cut](https://arundada9000.github.io/python-home-server/blog/old-laptop-home-server/): An old laptop has a built-in battery, uses little power and can serve files to the whole house. The settings that matter on Windows, and how to start it by itself.
+
+## Full text
+
+- [llms-full.txt](https://arundada9000.github.io/python-home-server/llms-full.txt)

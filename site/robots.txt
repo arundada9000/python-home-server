@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://arundada9000.github.io/python-home-server/sitemap.xml

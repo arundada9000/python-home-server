@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-sky="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Is a home file server safe? What it protects, and what it doesn&#x27;t</title>
+<meta name="description" content="An honest look at who can see files on a local server, what the admin key does, why you shouldn&#x27;t forward the port, and how to protect a laptop that could be stolen.">
+<meta name="author" content="Arun Neupane">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://arundada9000.github.io/python-home-server/blog/is-a-home-file-server-safe/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="SajiloCloud"><meta property="og:title" content="Is a home file server safe? What it protects, and what it doesn&#x27;t"><meta property="og:description" content="An honest look at who can see files on a local server, what the admin key does, why you shouldn&#x27;t forward the port, and how to protect a laptop that could be stolen."><meta property="og:url" content="https://arundada9000.github.io/python-home-server/blog/is-a-home-file-server-safe/"><meta property="og:image" content="https://arundada9000.github.io/python-home-server/img/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Files hanging from a washing line between two houses">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@arundada9000">
+<meta name="geo.region" content="NP"><meta name="geo.placename" content="Kathmandu">
+<meta name="theme-color" content="#a9d3f5">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="SajiloCloud blog" href="../../feed.xml">
+<link rel="preload" href="../../fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/line.css"><link rel="stylesheet" href="../../css/site.css">
+<script src="../../js/boot.js"></script><script type="module" src="../../js/site.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://arundada9000.github.io/python-home-server/developer/#arun", "name": "Arun Neupane", "alternateName": "arundada9000", "url": "https://arundada9000.vercel.app", "jobTitle": "Frontend Developer and UI/UX Designer", "email": "mailto:arunneupane0000@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Kirtipur, Kathmandu", "addressCountry": "NP"}, "sameAs": ["https://github.com/arundada9000", "https://www.linkedin.com/in/arundada9000", "https://x.com/arundada9000", "https://www.instagram.com/arundada9000", "https://www.youtube.com/@arundada9000", "https://www.facebook.com/arundada9000", "https://www.tiktok.com/@arundada9000"]}, {"@type": "WebSite", "@id": "https://arundada9000.github.io/python-home-server/#site", "name": "SajiloCloud", "url": "https://arundada9000.github.io/python-home-server/", "inLanguage": "en", "publisher": {"@id": "https://arundada9000.github.io/python-home-server/developer/#arun"}}, {"@type": "BlogPosting", "headline": "Is a home file server safe? What it protects, and what it doesn't", "description": "An honest look at who can see files on a local server, what the admin key does, why you shouldn't forward the port, and how to protect a laptop that could be stolen.", "abstract": "A home file server is as private as your Wi-Fi. People outside can't reach it unless you forward a port on your router, and you shouldn't. People on your Wi-Fi can open everything it shares. Use a strong Wi-Fi password, put visitors on the guest network, set an admin key, and keep truly private files somewhere else.", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "url": "https://arundada9000.github.io/python-home-server/blog/is-a-home-file-server-safe/", "mainEntityOfPage": "https://arundada9000.github.io/python-home-server/blog/is-a-home-file-server-safe/", "image": "https://arundada9000.github.io/python-home-server/img/og.png", "wordCount": 396, "author": {"@id": "https://arundada9000.github.io/python-home-server/developer/#arun"}, "publisher": {"@id": "https://arundada9000.github.io/python-home-server/developer/#arun"}, "isPartOf": {"@id": "https://arundada9000.github.io/python-home-server/blog/#blog"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SajiloCloud", "item": "https://arundada9000.github.io/python-home-server/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://arundada9000.github.io/python-home-server/blog/"}, {"@type": "ListItem", "position": 3, "name": "Is a home file server safe? What it protects, and what it doesn't", "item": "https://arundada9000.github.io/python-home-server/blog/is-a-home-file-server-safe/"}]}]}</script>
+<meta property="article:published_time" content="2027-01-01"><meta property="article:author" content="Arun Neupane">
+</head>
+<body>
+<a class="btn main skip" href="#main">Skip to the page</a>
+<header class="bar"><a class="brand" href="../../"><img src="../../img/logo.svg" width="40" height="40" alt=""><span class="wordmark">SajiloCloud</span></a><nav aria-label="Main"><a href="../../help/">Guide</a><a href="../../blog/" aria-current=page>Blog</a><a href="../../developer/">Developer</a></nav></header>
+<main id="main">
+<article class="article"><h1>Is a home file server safe? What it protects, and what it doesn&#x27;t</h1><p class="by">By <a href="../../developer/" rel="author">Arun Neupane</a>, <time datetime="2027-01-01">1 January 2027</time>. 2 min read.</p><div class="answer" data-pegs><p>A home file server is as private as your Wi-Fi. People outside can&#x27;t reach it unless you forward a port on your router, and you shouldn&#x27;t. People on your Wi-Fi can open everything it shares. Use a strong Wi-Fi password, put visitors on the guest network, set an admin key, and keep truly private files somewhere else.</p></div><div class="body"><p>"Nothing leaves your house" is true, and it isn't the same as "nobody can see it". Here is who can see what.</p>
+<h2 id="strangers-on-the-internet">Strangers on the internet</h2>
+<p>They can't reach it. Your router turns away connections nobody inside asked for. That protection lasts until someone adds a port forwarding rule.</p>
+<p>Don't add one for SajiloCloud. It has no user accounts, because it was built for people who trust each other. If you need your files while you're travelling, a private VPN such as WireGuard or Tailscale brings you inside the network first.</p>
+<h2 id="people-on-your-wi-fi">People on your Wi-Fi</h2>
+<p>They can open everything on the line. That's the point of a shared line, and it's why the Wi-Fi password matters more than any setting in the app. Put visitors on the router's guest network if it has one.</p>
+<p>You decide what people without the admin key may do. These lines in <code>config.json</code> let them look and upload, and nothing more:</p>
+<pre><code>"guests": { "upload": true, "edit": false, "delete": false, "purge": false }</code></pre>
+<p>An admin can also lock a single device out from the Roof page. It works by address, so it stops a careless cousin. It won't stop a determined one, who can change address.</p>
+<h2 id="what-the-admin-key-does">What the admin key does</h2>
+<p>It unlocks emptying the wash bucket, hidden folders, device addresses and the lock-out button. Choose a long one. It lives in <code>config.json</code> in plain text, so anyone who can read files on the server computer can read it.</p>
+<h2 id="eavesdropping">Eavesdropping</h2>
+<p>On plain <code>http</code>, someone already on your Wi-Fi with the right tools could read files as they pass. On a home network that's unlikely. In a hostel it's worth caring about. <a href="../../blog/https-on-a-home-network/">Turning on HTTPS</a> closes that gap.</p>
+<h2 id="somebody-steals-the-laptop">Somebody steals the laptop</h2>
+<p>No file server helps with that. The disk can be read by plugging it into another computer. Encrypting it does help. Windows Pro includes BitLocker, and many Home laptops have a simpler "Device encryption" switch in Settings. Save the recovery key somewhere that isn't the same laptop.</p>
+<h2 id="what-we-changed-in-version-2">What we changed in version 2</h2>
+<p>Version 1 had real holes. A carefully written address could read files outside the shared folder, including the settings file with the admin key in it. Version 2 closes those, and automated tests check that they stay closed. If you ran version 1, update it and change your admin key.</p></div><p class="next">Next on the line<br><a href="../old-laptop-home-server/">Turn an old laptop into a home server that survives a power cut</a></p></article>
+</main>
+<div id="street" style="margin-top:auto"></div>
+<footer class="site"><div class="wrap"><p>SajiloCloud is made by <a href="../../developer/">Arun Neupane</a> in Kathmandu. <a href="https://arundada9000.vercel.app" rel="me noopener">arundada9000.vercel.app</a></p><a href="../../help/">Guide</a><a href="../../blog/">Blog</a><a href="../../privacy/">Privacy</a><a href="../../terms/">Terms</a><a href="https://github.com/arundada9000/python-home-server" rel="noopener">GitHub</a><a href="../../feed.xml">RSS</a></div></footer>
+</body>
+</html>

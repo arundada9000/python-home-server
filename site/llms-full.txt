@@ -1,0 +1,497 @@
+# SajiloCloud
+
+> SajiloCloud is a file manager and shared space for one home or office network. One computer runs it, and every phone, tablet and computer on the same Wi-Fi opens it in a browser to share files, notes, drawings, chores and links. It works without the internet and has no accounts. Made by Arun Neupane (arundada9000), a frontend developer and UI/UX designer in Kirtipur, Kathmandu, Nepal.
+
+Licence: proprietary. The source is public to read, but any use needs written permission from Arun Neupane (arunneupane0000@gmail.com).
+
+## Questions and answers
+
+### What is SajiloCloud?
+
+SajiloCloud is a file manager and shared space for one home or office network. One computer runs it, and every phone, tablet and computer on the same Wi-Fi opens it in a browser to share files, notes, drawings, chores and links.
+
+### Does it need the internet?
+
+No. It needs a router or hotspot that connects your devices to each other. The app has no outside dependencies while it runs, so it works during an internet outage.
+
+### Do phones need to install anything?
+
+No. They open an address in the browser or scan a QR code. You can add it to the home screen if you like.
+
+### Is there a file size limit?
+
+Not unless the owner sets one. Files travel in 4 MB pieces and continue where they stopped if the connection drops. Your disk space is the real limit.
+
+### Can I reach it from outside my house?
+
+Not directly, and you shouldn't open it to the internet, because it has no user accounts. Use a private VPN such as WireGuard or Tailscale if you need your files while away.
+
+### Is it free and open source?
+
+No. The source code is public to read, but using it needs written permission from the developer, Arun Neupane. You can ask by email.
+
+### What does it run on?
+
+Any computer with Python 3.9 or newer. It's built and tested mainly on Windows, with automated tests on Linux too.
+
+### Who made it?
+
+Arun Neupane, a frontend developer and UI/UX designer from Butwal who lives in Kirtipur, Kathmandu, Nepal.
+
+# Guide
+
+## Getting on the line
+
+Everyone has to be on the same Wi-Fi. On the server computer, run `python server.py`. It prints an address such as `http://192.168.1.67:4142` and a QR code. Scan the code with a phone, or type the address into any browser. There's nothing to install on the other devices.
+
+If the page doesn't open on another device, work through the [connection checklist](/blog/phone-cant-open-the-server/).
+
+## Files
+
+**Upload** with the Upload button, or the blue basket on a phone. On a computer you can drop files or whole folders anywhere on the page, or paste a picture you copied. Uploads go up in pieces, three files at a time. If the connection drops, they carry on by themselves.
+
+**Open** a file by clicking it. Photos, videos, music and PDFs open in the viewer. Text, code and Markdown open in the editor. Anything else shows its details with a download button.
+
+**See every action** by right-clicking a file, or pressing and holding it on a phone.
+
+**Select several** with the tick button, Ctrl click, or by swiping a list row to the right. A bar appears at the bottom to download them as one zip, move, copy or delete them.
+
+**Move** files by dragging them onto a folder, onto a folder's name at the top of the page, or with "Move to" in the actions. Ctrl X, Ctrl C and Ctrl V work as well.
+
+**Sort, filter and switch to a list** with the buttons at the top. The coloured chips show one kind of file at a time.
+
+**Leave a note on a file** in its Details. Everybody sees it.
+
+## Deleting and getting things back
+
+Deleted things go to the wash bucket, not into thin air. Press Undo right after deleting, or open the bucket later and choose "Hang back up". Each thing returns to the folder it came from. Only an admin can erase things for good, unless the owner has changed that.
+
+## Throwing things
+
+Choose "Throw to a neighbour" on a file to send it straight to one person who has SajiloCloud open. The Roof page throws a message, such as a link or a password. It appears on their screen, and they choose whether to open it. Nothing is saved on the server.
+
+## The sheet and the note
+
+**The sheet** is a drawing everyone shares. Pen, marker, line, box, circle and eraser each have a letter key. Ctrl Z undoes your own last stroke and leaves everybody else's alone. The menu saves it as a picture or hangs it with the files.
+
+**The note** is one shared page of text. Several people can type at the same time and [no words get lost](/blog/two-people-one-note/).
+
+## Chores
+
+Add a chore and everyone sees it. Peg the box when it's done, or swipe right on a phone. Swipe left to remove it. The bell sets a reminder, and every device with SajiloCloud open will ring. A closed browser can't ring, so for something truly important, set an alarm too.
+
+## Links and commands
+
+**Links** keeps the addresses and bits of text your house needs over and over. Copy them, or throw them to somebody.
+
+**Commands** is a pocket reference for Git, Linux, Windows, macOS, npm, pnpm, Next.js, VS Code and DaVinci Resolve. It works with no internet.
+
+## The roof
+
+Each window is a device that has used the server, and lit ones are here now. The tanks show how full the disk, memory and processor are. Below them is a list of recent changes.
+
+Sign in as admin with the `admin_key` from `config.json` to see addresses, lock a device out, open hidden folders and empty the bucket.
+
+## Keys
+
+| Key | What it does |
+|---|---|
+| / or Ctrl K | Find anything |
+| U | Upload |
+| N, Shift N | New folder, new text file |
+| Arrow keys, Enter | Move around, open |
+| Space, Ctrl A | Select one, select all |
+| F2, Delete | Rename, delete |
+| Ctrl X, C, V | Cut, copy, paste |
+| Backspace | Up one folder |
+| 1 to 7 | Go to a page |
+| D | Day or night |
+| ? | Show this list in the app |
+
+## Gestures
+
+| On a phone | What it does |
+|---|---|
+| Press and hold a file | Show its actions |
+| Swipe a list row left | Delete it |
+| Swipe a list row right | Select it |
+| Pull the page down | Refresh |
+| Swipe a photo sideways or down | Next photo, or close |
+| Pinch or double tap a photo | Zoom |
+| Pull a sheet down | Close it |
+
+## Install it like an app
+
+On an iPhone, open the page in Safari, tap Share, then "Add to Home Screen". On Android, use "Add to Home screen" in the browser menu. For the full install, with an offline page and notifications, browsers require [HTTPS](/blog/https-on-a-home-network/).
+
+## Make it calmer
+
+Settings has switches for sounds, vibration, movement and the clothes-peg pointer, and lets you choose day, night or following the sun. If your device asks for reduced motion, the line already holds still.
+
+# Nine things in SajiloCloud that are easy to miss
+
+The most useful hidden features are throwing a file straight to one person, pasting a copied picture to upload it, pressing / to search every folder, dragging a file out of the browser to download it, and pressing and holding any file on a phone to see all its actions.
+
+You can use SajiloCloud for months by dropping files on a page. Here's what you'd be missing.
+
+## 1. Throw a file to one person
+
+Right-click a file, or press and hold it on a phone, and choose "Throw to a neighbour". Pick a window. It lands on their screen with a button to download it. Messages can be thrown too, which is the quickest way to get a long link from your phone to your laptop.
+
+## 2. Paste a screenshot
+
+Copy a picture anywhere, then press Ctrl V on the page. It's hung in the folder you're looking at, named with the date and time.
+
+## 3. Press / to find anything
+
+It searches file names in every folder. It knows actions as well, so typing "night" or "folder" works. Nearly everything in the app can be reached from there.
+
+## 4. Drag a file out
+
+In Chrome and Edge on a computer, drag a cloth from the page to your desktop and it downloads there. Drag it onto a folder, or onto a folder's name at the top, and it moves.
+
+## 5. Undo, without hurrying
+
+Deleting shows an Undo button. If you miss it, everything is in the wash bucket and goes back to the folder it came from.
+
+## 6. Hang up a drawing
+
+The sheet is a drawing everybody shares, and it stays there when you leave. When it's worth keeping, open its menu and choose "Hang it with the files". You get a normal picture.
+
+## 7. Ring a bell for the whole house
+
+Chores can have a reminder. When it's due, every device with SajiloCloud open rings. Useful for the water pump.
+
+## 8. Fill in the blanks of a command
+
+On the Commands page, copying something like `git clone <repository_url>` asks you for the address first, and copies the finished command.
+
+## 9. Leave a note on a file
+
+Open a file's details and write under it: "final version", "don't delete, for the landlord". Everyone sees it.
+
+Press ? on any page for the full list of keys, clicks and gestures.
+
+
+# Send files between a phone and a computer over Wi-Fi, with no internet
+
+Yes, you can. Wi-Fi and the internet are separate things. Two devices joined to the same router can send files straight to each other even when the router has no internet connection at all. You need one of them to run something that serves files, such as Windows file sharing, a quick Python web server, or an app like SajiloCloud.
+
+People say "the Wi-Fi is down" when they mean the internet is down. Most of the time the Wi-Fi is fine. Your phone, your laptop and your router are still talking to each other. They just can't reach anything outside the house.
+
+That matters, because a 2 GB video does not need to visit a data centre to move three metres. Inside the house it travels at the speed of your router, and it costs no data.
+
+## Check that both devices share a network
+
+On the computer, open a terminal and run `ipconfig` on Windows, or `ip addr` on Linux. Look for an address such as `192.168.1.67`. On the phone, open the details of the Wi-Fi network you're on. If the first three numbers match, they can see each other.
+
+A phone on mobile data can't. Neither can a phone on the router's guest network, which exists to keep visitors away from your machines.
+
+## Four ways that work
+
+### Windows file sharing
+
+Right-click a folder, open Properties, then Sharing. It's built in, and it's good between two Windows computers. Phones need a file manager that speaks SMB, and the permission screens confuse nearly everybody the first time.
+
+### A one-line Python server
+
+If Python is installed, open a terminal in the folder you want to share:
+
+```
+python -m http.server 8000
+```
+
+Then open `http://192.168.1.67:8000` on the phone, with your own address. It's quick, but it only goes one way. The phone can download and can't upload. Anyone on the network can read the whole folder until you press Ctrl C.
+
+### Your phone's own sharing
+
+AirDrop and Quick Share move a file between two nearby devices of the right brands. They're excellent when both people have them. They don't give you a shared place that stays there tomorrow.
+
+### A small home server
+
+This is what SajiloCloud does. One computer runs it. Every other device opens an address in its browser, with nothing to install, and gets a shared line of files it can add to, download from and search. Large uploads continue from where they stopped if the Wi-Fi drops.
+
+## When the phone can't open the page
+
+Nine times out of ten it's the firewall on the computer. Windows asks once whether Python may use the network. If someone pressed Cancel that day, the door has been shut since.
+
+The [connection checklist](/blog/phone-cant-open-the-server/) goes through it in order, starting with the quickest checks.
+
+
+# The phone can't open the server. Check these, in this order
+
+If the page opens on the server computer but not on a phone, the usual cause is the computer's firewall, then the phone being on another network, then router client isolation. Test with the numeric address and the port, for example http://192.168.1.67:4142, before you test any .local name.
+
+It works on the computer and not on the phone. That sentence already tells you a lot. The server is running. Something between the two is in the way.
+
+Go down this list and stop at the first thing that fixes it.
+
+## 1. Use the numeric address, with the port
+
+`localhost` means "this device", so on a phone it points at the phone. You need the computer's own address. SajiloCloud prints it when it starts, next to the QR code.
+
+Type all of it, with `http://` in front: `http://192.168.1.67:4142`. Some browsers turn a bare address into a web search, and some try `https` first and give up.
+
+## 2. Same network, really
+
+Turn mobile data off on the phone for a minute. Then compare addresses. If the computer is `192.168.1.67` and the phone is `192.168.0.14`, they're on different networks. That happens in houses with two routers, and with guest Wi-Fi.
+
+## 3. Windows Firewall
+
+Open PowerShell as administrator and allow the two ports SajiloCloud uses, for private networks only:
+
+```
+New-NetFirewallRule -DisplayName "SajiloCloud" -Direction Inbound -Action Allow -Protocol TCP -LocalPort 4142,4143 -Profile Private
+```
+
+Then check that Windows thinks your home is private. Open Settings, then Network and internet, then your Wi-Fi's properties, and choose Private network. On a Public network Windows hides your computer on purpose. That's right for a café and wrong for your living room.
+
+## 4. The router may be keeping devices apart
+
+Look in the router's settings for "AP isolation", "client isolation" or "wireless isolation". When it's on, every device can reach the internet and none can reach another. Hostels and offices often turn it on deliberately. If it isn't your router, ask before you change it.
+
+## 5. Only the name fails
+
+If `http://192.168.1.67:4142` works and `http://sajilo.local:4142` doesn't, your server is fine. Names ending in `.local` use a system called mDNS. Apple devices support it. Windows 10 and 11 and recent Android versions mostly do. Some VPNs and older phones don't.
+
+Use the numeric address, or scan the QR code on the Roof page.
+
+## 6. It worked yesterday
+
+The address probably changed. Routers hand out addresses on loan. Look for "DHCP reservation" or "static lease" in the router's settings and give the server computer a permanent one. Your bookmarks will thank you.
+
+## Files open, but live tools don't
+
+The note, the sheet and the list of neighbours use a second port, 4143 unless you changed it. If files load and a red "live line is down" message stays, open `4143` in the firewall as well.
+
+
+# Why our file manager looks like a washing line
+
+SajiloCloud looks like a washing line because a local network works like one. It runs between neighbours, anyone on the roof can use it, and nothing on it goes further than the street. Every part of the design comes from a Nepali rooftop, and most of it carries real information.
+
+Go up to any roof in Butwal or Kathmandu in the morning. There's a black water tank, a tulsi plant, somebody's radio, and a rope. Everyone uses the rope. Nobody has an account.
+
+Arun Neupane built the first SajiloCloud to move files between his own devices. It looked like most file managers: a dark grid of grey folders. It worked, and you forgot it the moment you closed it.
+
+For version 2 we asked what the thing already was. A local network is a line between houses. You hang something on it, and your neighbour takes it down.
+
+## Things that mean something
+
+**Folders are jholas**, the woven shoulder bags. The number on the front is how many things are inside.
+
+**Files are cloths.** Each kind has its own dye and its own hem. Music is marigold with a scalloped edge. Video is pink and zigzag. After a day or two you stop reading the letters.
+
+**Photos are photos**, pegged up to dry.
+
+**The tank is your disk.** It fills as the disk fills, and turns red above ninety percent. Everyone who has watched a tank run dry understands it at once.
+
+**The windows are people.** The town at the bottom of the page isn't wallpaper. One window lights up for each device that's here now. On a busy evening, it looks like one.
+
+**The bucket holds what you delete.** Things soak there until you hang them back up.
+
+## Motion with a reason
+
+Scroll quickly and the cloths lean, because you made wind. Drop a file and it swings once. Lose the connection and you find a snapped rope, which still plays notes if you pluck it. Waiting is dull, so it should at least be musical.
+
+All of it can be switched off in Settings. If your device asks for less motion, the line hangs still from the start.
+
+## What we left out
+
+There's no dashboard of charts, because nobody needed one. There are no badges or streaks. A washing line doesn't congratulate you.
+
+
+# How two people can type in one note without losing a word
+
+SajiloCloud's shared note uses operational transformation. Each device sends what changed, such as "skip 5 letters, insert rice", and not the whole text. The server puts the changes in one order and adjusts each one for the changes that came before it, so every device ends with the same text and nobody's words are lost.
+
+The note says `milk, eggs`. You add `rice, ` at the front. At the same moment your sister adds `, tea` at the end.
+
+The easy way to build this is for each phone to send its whole note whenever it changes. Yours says `rice, milk, eggs`. Hers says `milk, eggs, tea`. Whoever arrives second wins, and you come home without rice. The first version of SajiloCloud worked like that.
+
+## Send the change, not the page
+
+Now each phone sends only what it did. Yours says: insert `rice, ` at position 0. Hers says: skip 10 letters, insert `, tea`.
+
+Your change reaches the server first, and the note becomes `rice, milk, eggs`. Then hers arrives, and there's a problem. She counted 10 letters in a note that didn't have your rice in it. Followed literally, her tea lands in the middle of a word.
+
+So the server adjusts it. Six letters were added before her position, so skip 10 becomes skip 16. Her tea goes at the end, where she meant it.
+
+That adjustment is the whole idea. It's called operational transformation, and it has been around since 1989.
+
+## The awkward cases
+
+What if you both type at exactly the same spot? Neither order is wrong. Everyone just has to agree, so the change that reached the server first goes first, on every screen.
+
+What if one person deletes a sentence while another is typing in it? The sentence goes and the new words stay.
+
+What if the connection drops halfway? Your device keeps the note on screen. When it reconnects and finds the shared note has changed, it offers you a copy of your version and lets you choose.
+
+## Checking something that only breaks sometimes
+
+Bugs in this kind of code hide for months. So while building it, we had a script invent random notes and random edits, apply them in both orders, and compare. It ran twenty thousand rounds in Python and twenty thousand in JavaScript, and both sides ended up with the same text every time.
+
+If you ever get a wrong shopping list, it was your sister.
+
+
+# Back up your phone's photos without paying for cloud storage
+
+Put the phone and a computer on the same Wi-Fi, open the computer's file server in the phone's browser, and upload the photos into a folder for that month. Open a few on the computer to check them, copy the folder to a second disk, and only then delete them from the phone.
+
+The warning arrives at the worst moment: a wedding, a summit, a baby. Storage full.
+
+Renting space is one answer, and for many people it's a good one. It's automatic, and it survives a house fire. If you'd rather not pay every month, or uploading 20 GB would eat your data for the week, your own computer can do it.
+
+## Once a month, about ten minutes of attention
+
+1. Make a folder for the month, such as `Photos/2027-01`.
+2. On the phone, open the folder in your browser and tap the basket.
+3. Choose the photos. Your phone's own picker appears, and you can select hundreds.
+4. Keep the screen on and leave it near the router. SajiloCloud keeps the screen awake where the browser allows it.
+
+If the connection drops, the upload tries again and carries on from the last piece it finished. If you close the page halfway, choose the same file again and it continues from there.
+
+## Look before you delete
+
+Open the folder on the computer. Count the files. Open the first one, the last one, and a video from the middle. This takes a minute, and it's the minute that matters.
+
+Be careful with iPhones. When you upload through a browser, iOS may convert HEIC photos to JPEG, and Live Photos lose their moving part. If you want the untouched originals, use a cable.
+
+## Two copies, two places
+
+A computer with your only copy isn't a backup. It's just the new place to lose them. Once the folder is on the computer, copy it to an external drive and keep the drive somewhere else, such as a relative's house.
+
+People who do this for a living call it 3-2-1: three copies, on two kinds of storage, with one somewhere else. Two copies in two houses already puts you ahead of almost everyone you know.
+
+
+# Turn on HTTPS at home, with no domain name
+
+Install mkcert, create a certificate for your computer's local address, point the server at the two files it makes, then install mkcert's root certificate on each phone. After that the browser treats the address as secure. You don't need a domain name or an internet connection.
+
+Browsers hold some features back until a page is secure. Installing it fully as an app is one. Working while the server is away is another, and so are notifications. On the server computer itself, `http://localhost` counts as secure, so everything works there. On your phone, `http://192.168.1.67` doesn't.
+
+Files, the note, the sheet and throwing things all work without HTTPS. Do this if you want the rest, or if you'd rather other people on the Wi-Fi couldn't read what passes by.
+
+## Make the certificate
+
+[mkcert](https://github.com/FiloSottile/mkcert) is a small free tool that creates your own certificate authority. Install it with `winget install FiloSottile.mkcert` on Windows or `brew install mkcert` on a Mac. Then run:
+
+```
+mkcert -install
+mkcert -cert-file home.pem -key-file home-key.pem 192.168.1.67 sajilo.local localhost
+```
+
+Use your own address in place of `192.168.1.67`. It should be one that doesn't change, so reserve it in your router first.
+
+## Tell the server
+
+Add both files to `config.json` and restart:
+
+```
+"cert_file": "home.pem",
+"key_file": "home-key.pem"
+```
+
+The address now starts with `https://`. Keep the port on the end.
+
+## Trust it on each phone
+
+Your phone has never heard of your certificate authority, so introduce them. Run `mkcert -CAROOT` to see where the file `rootCA.pem` lives, and move that one file to the phone.
+
+- **iPhone and iPad:** open the file and install the profile in Settings. Then go to General, About, Certificate Trust Settings, and switch it on. People miss that second step.
+- **Android:** search the settings for "CA certificate" and choose "Install anyway". The wording changes between brands.
+- **Firefox on a computer** keeps its own list. Import the file under Certificates in its privacy settings if it still complains.
+
+> Never share rootCA-key.pem, the file beside it. Anyone who has it can pretend to be any website to the devices that trust you. Don't hang it on the line, and don't put it in Git.
+
+## If it still warns you
+
+Check that the address in the bar is exactly one of the addresses you gave mkcert. A certificate for `192.168.1.67` says nothing about `192.168.1.70`.
+
+
+# Is a home file server safe? What it protects, and what it doesn't
+
+A home file server is as private as your Wi-Fi. People outside can't reach it unless you forward a port on your router, and you shouldn't. People on your Wi-Fi can open everything it shares. Use a strong Wi-Fi password, put visitors on the guest network, set an admin key, and keep truly private files somewhere else.
+
+"Nothing leaves your house" is true, and it isn't the same as "nobody can see it". Here is who can see what.
+
+## Strangers on the internet
+
+They can't reach it. Your router turns away connections nobody inside asked for. That protection lasts until someone adds a port forwarding rule.
+
+Don't add one for SajiloCloud. It has no user accounts, because it was built for people who trust each other. If you need your files while you're travelling, a private VPN such as WireGuard or Tailscale brings you inside the network first.
+
+## People on your Wi-Fi
+
+They can open everything on the line. That's the point of a shared line, and it's why the Wi-Fi password matters more than any setting in the app. Put visitors on the router's guest network if it has one.
+
+You decide what people without the admin key may do. These lines in `config.json` let them look and upload, and nothing more:
+
+```
+"guests": { "upload": true, "edit": false, "delete": false, "purge": false }
+```
+
+An admin can also lock a single device out from the Roof page. It works by address, so it stops a careless cousin. It won't stop a determined one, who can change address.
+
+## What the admin key does
+
+It unlocks emptying the wash bucket, hidden folders, device addresses and the lock-out button. Choose a long one. It lives in `config.json` in plain text, so anyone who can read files on the server computer can read it.
+
+## Eavesdropping
+
+On plain `http`, someone already on your Wi-Fi with the right tools could read files as they pass. On a home network that's unlikely. In a hostel it's worth caring about. [Turning on HTTPS](/blog/https-on-a-home-network/) closes that gap.
+
+## Somebody steals the laptop
+
+No file server helps with that. The disk can be read by plugging it into another computer. Encrypting it does help. Windows Pro includes BitLocker, and many Home laptops have a simpler "Device encryption" switch in Settings. Save the recovery key somewhere that isn't the same laptop.
+
+## What we changed in version 2
+
+Version 1 had real holes. A carefully written address could read files outside the shared folder, including the settings file with the admin key in it. Version 2 closes those, and automated tests check that they stay closed. If you ran version 1, update it and change your admin key.
+
+
+# Turn an old laptop into a home server that survives a power cut
+
+An old laptop makes a good home file server because its battery carries it through short power cuts. Set it to never sleep while plugged in, make closing the lid do nothing, give it a fixed address on the router, and start the server when the computer starts.
+
+There's a laptop in a drawer in your house. The hinge is loose, the battery lasts forty minutes, and nobody has wanted it since 2019.
+
+Those forty minutes are the interesting part. A desktop computer dies the moment the power goes. This one doesn't notice. If your router is on a small backup battery as well, your files stay reachable while the street is dark.
+
+## Stop it falling asleep
+
+A sleeping server serves nobody. On Windows, run these two lines in a terminal:
+
+```
+powercfg /change standby-timeout-ac 0
+powercfg /change hibernate-timeout-ac 0
+```
+
+They apply while it's plugged in. On battery it can still sleep, which protects your files if the power stays off.
+
+Then open Control Panel, Power Options, and "Choose what closing the lid does". Set it to do nothing when plugged in. Now it can sit shut on a shelf. Leave it some air, because laptops breathe through the bottom or the back.
+
+## Give it an address that stays
+
+Find "DHCP reservation" in your router's settings and pin the laptop to one address. If you skip this, every bookmark in the house breaks a few weeks from now and nobody remembers why.
+
+## Start the server by itself
+
+Press Win and R, type `shell:startup`, and press Enter. Put a shortcut to `start_server.bat` in the folder that opens. The server now starts whenever someone signs in to that laptop.
+
+If Windows restarts overnight for updates, it waits at the sign-in screen and the server stays off until somebody signs in. Choosing your "active hours" in Windows Update makes those restarts less of a surprise.
+
+## Put the files on a disk you trust
+
+Old laptops have old hard drives. Clicking sounds and very slow folders are warnings. You can keep the shared folder somewhere else by setting `upload_root` in `config.json`:
+
+```
+"upload_root": "E:/Family"
+```
+
+One disk isn't a backup, wherever it is. Keep a second copy of anything you'd cry about.
+
+## Is it worth the electricity?
+
+An idle laptop with its screen off usually draws somewhere around ten watts. Run one all day and that's roughly a quarter of a unit. Your machine may differ a lot, and a cheap plug-in meter will tell you exactly.
+
+

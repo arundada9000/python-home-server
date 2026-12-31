@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-sky="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Turn an old laptop into a home server that survives a power cut</title>
+<meta name="description" content="An old laptop has a built-in battery, uses little power and can serve files to the whole house. The settings that matter on Windows, and how to start it by itself.">
+<meta name="author" content="Arun Neupane">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://arundada9000.github.io/python-home-server/blog/old-laptop-home-server/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="SajiloCloud"><meta property="og:title" content="Turn an old laptop into a home server that survives a power cut"><meta property="og:description" content="An old laptop has a built-in battery, uses little power and can serve files to the whole house. The settings that matter on Windows, and how to start it by itself."><meta property="og:url" content="https://arundada9000.github.io/python-home-server/blog/old-laptop-home-server/"><meta property="og:image" content="https://arundada9000.github.io/python-home-server/img/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Files hanging from a washing line between two houses">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@arundada9000">
+<meta name="geo.region" content="NP"><meta name="geo.placename" content="Kathmandu">
+<meta name="theme-color" content="#a9d3f5">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="SajiloCloud blog" href="../../feed.xml">
+<link rel="preload" href="../../fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/line.css"><link rel="stylesheet" href="../../css/site.css">
+<script src="../../js/boot.js"></script><script type="module" src="../../js/site.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://arundada9000.github.io/python-home-server/developer/#arun", "name": "Arun Neupane", "alternateName": "arundada9000", "url": "https://arundada9000.vercel.app", "jobTitle": "Frontend Developer and UI/UX Designer", "email": "mailto:arunneupane0000@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Kirtipur, Kathmandu", "addressCountry": "NP"}, "sameAs": ["https://github.com/arundada9000", "https://www.linkedin.com/in/arundada9000", "https://x.com/arundada9000", "https://www.instagram.com/arundada9000", "https://www.youtube.com/@arundada9000", "https://www.facebook.com/arundada9000", "https://www.tiktok.com/@arundada9000"]}, {"@type": "WebSite", "@id": "https://arundada9000.github.io/python-home-server/#site", "name": "SajiloCloud", "url": "https://arundada9000.github.io/python-home-server/", "inLanguage": "en", "publisher": {"@id": "https://arundada9000.github.io/python-home-server/developer/#arun"}}, {"@type": "BlogPosting", "headline": "Turn an old laptop into a home server that survives a power cut", "description": "An old laptop has a built-in battery, uses little power and can serve files to the whole house. The settings that matter on Windows, and how to start it by itself.", "abstract": "An old laptop makes a good home file server because its battery carries it through short power cuts. Set it to never sleep while plugged in, make closing the lid do nothing, give it a fixed address on the router, and start the server when the computer starts.", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "url": "https://arundada9000.github.io/python-home-server/blog/old-laptop-home-server/", "mainEntityOfPage": "https://arundada9000.github.io/python-home-server/blog/old-laptop-home-server/", "image": "https://arundada9000.github.io/python-home-server/img/og.png", "wordCount": 371, "author": {"@id": "https://arundada9000.github.io/python-home-server/developer/#arun"}, "publisher": {"@id": "https://arundada9000.github.io/python-home-server/developer/#arun"}, "isPartOf": {"@id": "https://arundada9000.github.io/python-home-server/blog/#blog"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SajiloCloud", "item": "https://arundada9000.github.io/python-home-server/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://arundada9000.github.io/python-home-server/blog/"}, {"@type": "ListItem", "position": 3, "name": "Turn an old laptop into a home server that survives a power cut", "item": "https://arundada9000.github.io/python-home-server/blog/old-laptop-home-server/"}]}]}</script>
+<meta property="article:published_time" content="2027-01-01"><meta property="article:author" content="Arun Neupane">
+</head>
+<body>
+<a class="btn main skip" href="#main">Skip to the page</a>
+<header class="bar"><a class="brand" href="../../"><img src="../../img/logo.svg" width="40" height="40" alt=""><span class="wordmark">SajiloCloud</span></a><nav aria-label="Main"><a href="../../help/">Guide</a><a href="../../blog/" aria-current=page>Blog</a><a href="../../developer/">Developer</a></nav></header>
+<main id="main">
+<article class="article"><h1>Turn an old laptop into a home server that survives a power cut</h1><p class="by">By <a href="../../developer/" rel="author">Arun Neupane</a>, <time datetime="2027-01-01">1 January 2027</time>. 2 min read.</p><div class="answer" data-pegs><p>An old laptop makes a good home file server because its battery carries it through short power cuts. Set it to never sleep while plugged in, make closing the lid do nothing, give it a fixed address on the router, and start the server when the computer starts.</p></div><div class="body"><p>There's a laptop in a drawer in your house. The hinge is loose, the battery lasts forty minutes, and nobody has wanted it since 2019.</p>
+<p>Those forty minutes are the interesting part. A desktop computer dies the moment the power goes. This one doesn't notice. If your router is on a small backup battery as well, your files stay reachable while the street is dark.</p>
+<h2 id="stop-it-falling-asleep">Stop it falling asleep</h2>
+<p>A sleeping server serves nobody. On Windows, run these two lines in a terminal:</p>
+<pre><code>powercfg /change standby-timeout-ac 0
+powercfg /change hibernate-timeout-ac 0</code></pre>
+<p>They apply while it's plugged in. On battery it can still sleep, which protects your files if the power stays off.</p>
+<p>Then open Control Panel, Power Options, and "Choose what closing the lid does". Set it to do nothing when plugged in. Now it can sit shut on a shelf. Leave it some air, because laptops breathe through the bottom or the back.</p>
+<h2 id="give-it-an-address-that-stays">Give it an address that stays</h2>
+<p>Find "DHCP reservation" in your router's settings and pin the laptop to one address. If you skip this, every bookmark in the house breaks a few weeks from now and nobody remembers why.</p>
+<h2 id="start-the-server-by-itself">Start the server by itself</h2>
+<p>Press Win and R, type <code>shell:startup</code>, and press Enter. Put a shortcut to <code>start_server.bat</code> in the folder that opens. The server now starts whenever someone signs in to that laptop.</p>
+<p>If Windows restarts overnight for updates, it waits at the sign-in screen and the server stays off until somebody signs in. Choosing your "active hours" in Windows Update makes those restarts less of a surprise.</p>
+<h2 id="put-the-files-on-a-disk-you-trust">Put the files on a disk you trust</h2>
+<p>Old laptops have old hard drives. Clicking sounds and very slow folders are warnings. You can keep the shared folder somewhere else by setting <code>upload_root</code> in <code>config.json</code>:</p>
+<pre><code>"upload_root": "E:/Family"</code></pre>
+<p>One disk isn't a backup, wherever it is. Keep a second copy of anything you'd cry about.</p>
+<h2 id="is-it-worth-the-electricity">Is it worth the electricity?</h2>
+<p>An idle laptop with its screen off usually draws somewhere around ten watts. Run one all day and that's roughly a quarter of a unit. Your machine may differ a lot, and a cheap plug-in meter will tell you exactly.</p></div><p class="next">Next on the line<br><a href="../nine-things-people-miss/">Nine things in SajiloCloud that are easy to miss</a></p></article>
+</main>
+<div id="street" style="margin-top:auto"></div>
+<footer class="site"><div class="wrap"><p>SajiloCloud is made by <a href="../../developer/">Arun Neupane</a> in Kathmandu. <a href="https://arundada9000.vercel.app" rel="me noopener">arundada9000.vercel.app</a></p><a href="../../help/">Guide</a><a href="../../blog/">Blog</a><a href="../../privacy/">Privacy</a><a href="../../terms/">Terms</a><a href="https://github.com/arundada9000/python-home-server" rel="noopener">GitHub</a><a href="../../feed.xml">RSS</a></div></footer>
+</body>
+</html>

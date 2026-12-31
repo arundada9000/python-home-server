@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-sky="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The phone can&#x27;t open the server. Check these, in this order</title>
+<meta name="description" content="A short checklist for when a home server works on its own computer and nowhere else. Address, port, Windows Firewall, router isolation and .local names.">
+<meta name="author" content="Arun Neupane">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://arundada9000.github.io/python-home-server/blog/phone-cant-open-the-server/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="SajiloCloud"><meta property="og:title" content="The phone can&#x27;t open the server. Check these, in this order"><meta property="og:description" content="A short checklist for when a home server works on its own computer and nowhere else. Address, port, Windows Firewall, router isolation and .local names."><meta property="og:url" content="https://arundada9000.github.io/python-home-server/blog/phone-cant-open-the-server/"><meta property="og:image" content="https://arundada9000.github.io/python-home-server/img/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Files hanging from a washing line between two houses">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@arundada9000">
+<meta name="geo.region" content="NP"><meta name="geo.placename" content="Kathmandu">
+<meta name="theme-color" content="#a9d3f5">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="SajiloCloud blog" href="../../feed.xml">
+<link rel="preload" href="../../fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/line.css"><link rel="stylesheet" href="../../css/site.css">
+<script src="../../js/boot.js"></script><script type="module" src="../../js/site.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://arundada9000.github.io/python-home-server/developer/#arun", "name": "Arun Neupane", "alternateName": "arundada9000", "url": "https://arundada9000.vercel.app", "jobTitle": "Frontend Developer and UI/UX Designer", "email": "mailto:arunneupane0000@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Kirtipur, Kathmandu", "addressCountry": "NP"}, "sameAs": ["https://github.com/arundada9000", "https://www.linkedin.com/in/arundada9000", "https://x.com/arundada9000", "https://www.instagram.com/arundada9000", "https://www.youtube.com/@arundada9000", "https://www.facebook.com/arundada9000", "https://www.tiktok.com/@arundada9000"]}, {"@type": "WebSite", "@id": "https://arundada9000.github.io/python-home-server/#site", "name": "SajiloCloud", "url": "https://arundada9000.github.io/python-home-server/", "inLanguage": "en", "publisher": {"@id": "https://arundada9000.github.io/python-home-server/developer/#arun"}}, {"@type": "BlogPosting", "headline": "The phone can't open the server. Check these, in this order", "description": "A short checklist for when a home server works on its own computer and nowhere else. Address, port, Windows Firewall, router isolation and .local names.", "abstract": "If the page opens on the server computer but not on a phone, the usual cause is the computer's firewall, then the phone being on another network, then router client isolation. Test with the numeric address and the port, for example http://192.168.1.67:4142, before you test any .local name.", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "url": "https://arundada9000.github.io/python-home-server/blog/phone-cant-open-the-server/", "mainEntityOfPage": "https://arundada9000.github.io/python-home-server/blog/phone-cant-open-the-server/", "image": "https://arundada9000.github.io/python-home-server/img/og.png", "wordCount": 424, "author": {"@id": "https://arundada9000.github.io/python-home-server/developer/#arun"}, "publisher": {"@id": "https://arundada9000.github.io/python-home-server/developer/#arun"}, "isPartOf": {"@id": "https://arundada9000.github.io/python-home-server/blog/#blog"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SajiloCloud", "item": "https://arundada9000.github.io/python-home-server/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://arundada9000.github.io/python-home-server/blog/"}, {"@type": "ListItem", "position": 3, "name": "The phone can't open the server. Check these, in this order", "item": "https://arundada9000.github.io/python-home-server/blog/phone-cant-open-the-server/"}]}]}</script>
+<meta property="article:published_time" content="2027-01-01"><meta property="article:author" content="Arun Neupane">
+</head>
+<body>
+<a class="btn main skip" href="#main">Skip to the page</a>
+<header class="bar"><a class="brand" href="../../"><img src="../../img/logo.svg" width="40" height="40" alt=""><span class="wordmark">SajiloCloud</span></a><nav aria-label="Main"><a href="../../help/">Guide</a><a href="../../blog/" aria-current=page>Blog</a><a href="../../developer/">Developer</a></nav></header>
+<main id="main">
+<article class="article"><h1>The phone can&#x27;t open the server. Check these, in this order</h1><p class="by">By <a href="../../developer/" rel="author">Arun Neupane</a>, <time datetime="2027-01-01">1 January 2027</time>. 2 min read.</p><div class="answer" data-pegs><p>If the page opens on the server computer but not on a phone, the usual cause is the computer&#x27;s firewall, then the phone being on another network, then router client isolation. Test with the numeric address and the port, for example http://192.168.1.67:4142, before you test any .local name.</p></div><div class="body"><p>It works on the computer and not on the phone. That sentence already tells you a lot. The server is running. Something between the two is in the way.</p>
+<p>Go down this list and stop at the first thing that fixes it.</p>
+<h2 id="1-use-the-numeric-address-with-the-port">1. Use the numeric address, with the port</h2>
+<p><code>localhost</code> means "this device", so on a phone it points at the phone. You need the computer's own address. SajiloCloud prints it when it starts, next to the QR code.</p>
+<p>Type all of it, with <code>http://</code> in front: <code>http://192.168.1.67:4142</code>. Some browsers turn a bare address into a web search, and some try <code>https</code> first and give up.</p>
+<h2 id="2-same-network-really">2. Same network, really</h2>
+<p>Turn mobile data off on the phone for a minute. Then compare addresses. If the computer is <code>192.168.1.67</code> and the phone is <code>192.168.0.14</code>, they're on different networks. That happens in houses with two routers, and with guest Wi-Fi.</p>
+<h2 id="3-windows-firewall">3. Windows Firewall</h2>
+<p>Open PowerShell as administrator and allow the two ports SajiloCloud uses, for private networks only:</p>
+<pre><code>New-NetFirewallRule -DisplayName "SajiloCloud" -Direction Inbound -Action Allow -Protocol TCP -LocalPort 4142,4143 -Profile Private</code></pre>
+<p>Then check that Windows thinks your home is private. Open Settings, then Network and internet, then your Wi-Fi's properties, and choose Private network. On a Public network Windows hides your computer on purpose. That's right for a café and wrong for your living room.</p>
+<h2 id="4-the-router-may-be-keeping-devices-apart">4. The router may be keeping devices apart</h2>
+<p>Look in the router's settings for "AP isolation", "client isolation" or "wireless isolation". When it's on, every device can reach the internet and none can reach another. Hostels and offices often turn it on deliberately. If it isn't your router, ask before you change it.</p>
+<h2 id="5-only-the-name-fails">5. Only the name fails</h2>
+<p>If <code>http://192.168.1.67:4142</code> works and <code>http://sajilo.local:4142</code> doesn't, your server is fine. Names ending in <code>.local</code> use a system called mDNS. Apple devices support it. Windows 10 and 11 and recent Android versions mostly do. Some VPNs and older phones don't.</p>
+<p>Use the numeric address, or scan the QR code on the Roof page.</p>
+<h2 id="6-it-worked-yesterday">6. It worked yesterday</h2>
+<p>The address probably changed. Routers hand out addresses on loan. Look for "DHCP reservation" or "static lease" in the router's settings and give the server computer a permanent one. Your bookmarks will thank you.</p>
+<h2 id="files-open-but-live-tools-don-t">Files open, but live tools don't</h2>
+<p>The note, the sheet and the list of neighbours use a second port, 4143 unless you changed it. If files load and a red "live line is down" message stays, open <code>4143</code> in the firewall as well.</p></div><p class="next">Next on the line<br><a href="../why-a-washing-line/">Why our file manager looks like a washing line</a></p></article>
+</main>
+<div id="street" style="margin-top:auto"></div>
+<footer class="site"><div class="wrap"><p>SajiloCloud is made by <a href="../../developer/">Arun Neupane</a> in Kathmandu. <a href="https://arundada9000.vercel.app" rel="me noopener">arundada9000.vercel.app</a></p><a href="../../help/">Guide</a><a href="../../blog/">Blog</a><a href="../../privacy/">Privacy</a><a href="../../terms/">Terms</a><a href="https://github.com/arundada9000/python-home-server" rel="noopener">GitHub</a><a href="../../feed.xml">RSS</a></div></footer>
+</body>
+</html>
