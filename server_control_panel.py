@@ -1,267 +1,186 @@
-import tkinter as tk
-from tkinter import ttk, messagebox
-import subprocess
-import os
-import sys
-import threading
-import time
-import webbrowser
+"""A small window to start and stop SajiloCloud. Closing it leaves the server running."""
 import json
+import os
 import socket
-import signal
+import subprocess
+import sys
+import time
+import tkinter as tk
+import webbrowser
+from datetime import datetime
 
-# Configuration
-CONFIG_FILE = "config.json"
-PID_FILE = "server_state.json"
-SERVER_SCRIPT = "server.py"
-WEBSOCKET_SCRIPT = "websocket_server.py"
+import psutil
 
-class ServerControlPanel:
+import config
+from dns_service import local_ip
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SCRIPT = os.path.join(HERE, "server.py")
+STATE = os.path.join(config.DATA_DIR, "server_state.json")
+LOG = os.path.join(config.DATA_DIR, "server.log")
+
+DAY = {"top": "#a9d3f5", "low": "#e4f0f8", "ink": "#101a3a", "soft": "#48557a", "panel": "#ffffff", "wall": "#d98f6c", "wall2": "#8fa9bf", "off": "#5b6c86", "neel": "#2743d9", "on": "#ffffff"}
+NIGHT = {"top": "#0d1434", "low": "#232a5e", "ink": "#eef1ff", "soft": "#b6c0ea", "panel": "#1c2450", "wall": "#3a2c52", "wall2": "#262d58", "off": "#171c40", "neel": "#9aabff", "on": "#0d1538"}
+
+
+def our_server():
+    """The running server's process, or None. Checks the command line, because Windows reuses process numbers."""
+    try:
+        with open(STATE, encoding="utf-8") as f:
+            pid = int(json.load(f)["pid"])
+        p = psutil.Process(pid)
+        if any(os.path.normcase(os.path.abspath(a)) == os.path.normcase(SCRIPT) for a in p.cmdline()[1:]):
+            return p
+    except (OSError, ValueError, KeyError, TypeError, psutil.Error):
+        pass
+    return None
+
+
+def port_open(port):
+    with socket.socket() as s:
+        s.settimeout(0.3)
+        return s.connect_ex(("127.0.0.1", port)) == 0
+
+
+class Panel:
+    W, H = 460, 560
+
     def __init__(self, root):
         self.root = root
-        self.root.title("SajiloCloud Server Manager")
-        self.root.geometry("500x450")
-        self.root.resizable(False, False)
-        
-        # Style
-        self.style = ttk.Style()
-        self.style.theme_use('clam')
-        
-        # Variables
-        self.server_pids = {"http": None, "ws": None}
-        self.status_var = tk.StringVar(value="CHECKING...")
-        self.port_var = tk.StringVar(value="Port: ???")
-        self.url_var = tk.StringVar(value="http://localhost:???")
-        self.url_var = tk.StringVar(value="http://localhost:???")
-        self.url_name_var = tk.StringVar(value="")
-        self.alias_var = tk.StringVar(value="")
-        
-        self.load_config()
-        self.setup_ui()
-        
-        # Check existing state on load
-        self.check_server_state()
-        
-    def load_config(self):
-        self.port = 4142 # Default
-        if os.path.exists(CONFIG_FILE):
-            try:
-                with open(CONFIG_FILE, 'r') as f:
-                    data = json.load(f)
-                    self.port = data.get("port", 4142)
-            except:
-                pass
-        self.port_var.set(f"Port: {self.port}")
-        self.update_url()
-
-    def get_local_ip(self):
-        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        hour = datetime.now().hour
+        self.c = NIGHT if hour >= 18 or hour < 6 else DAY
+        self.cfg = config.load()
+        scheme = "https" if self.cfg["cert_file"] and self.cfg["key_file"] else "http"
+        normal = 443 if scheme == "https" else 80
+        end = "" if self.cfg["port"] == normal else f":{self.cfg['port']}"
+        self.url = f"{scheme}://{local_ip()}{end}"
+        self.name = f"{scheme}://{self.cfg['aliases'][0]}.local{end}" if self.cfg["aliases"] else ""
+        self.busy, self.up, self.said = 0, None, ""
+        root.title("SajiloCloud")
+        root.geometry(f"{self.W}x{self.H}")
+        root.resizable(False, False)
         try:
-            s.connect(("8.8.8.8", 80))
-            ip = s.getsockname()[0]
-        except Exception: ip = "127.0.0.1"
-        finally: s.close()
-        return ip
+            root.iconbitmap(os.path.join(config.WEB_DIR, "icons", "favicon.ico"))
+        except tk.TclError:
+            pass
+        self.cv = tk.Canvas(root, width=self.W, height=self.H, highlightthickness=0)
+        self.cv.pack()
+        self.draw()
+        root.bind("<Return>", lambda e: self.toggle())
+        root.bind("<Escape>", lambda e: root.destroy())
+        self.tick()
 
-    def update_url(self):
-        ip = self.get_local_ip()
-        hostname = socket.gethostname()
-        self.url_var.set(f"http://{ip}:{self.port}")
-        self.url_name_var.set(f"http://{hostname}:{self.port}")
-        
-        # Check for aliases in config
-        aliases = []
-        if os.path.exists(CONFIG_FILE):
-            try:
-                with open(CONFIG_FILE, 'r') as f:
-                    data = json.load(f)
-                    aliases = data.get("aliases", [])
-            except: pass
-            
-        if aliases:
-            alias_str = " | ".join([f"http://{a}.local:{self.port}" for a in aliases])
-            self.alias_var.set(alias_str)
-        else:
-            self.alias_var.set("")
+    def rounded(self, x, y, x2, y2, r, **kw):
+        pts = [x + r, y, x2 - r, y, x2, y, x2, y + r, x2, y2 - r, x2, y2, x2 - r, y2, x + r, y2, x, y2, x, y2 - r, x, y + r, x, y]
+        return self.cv.create_polygon(pts, smooth=True, **kw)
 
-    def setup_ui(self):
-        # Header
-        header_frame = tk.Frame(self.root, bg="#333", height=80)
-        header_frame.pack(fill=tk.X)
-        header_frame.pack_propagate(False)
-        
-        title = tk.Label(header_frame, text="SajiloCloud Server", font=("Segoe UI", 20, "bold"), fg="white", bg="#333")
-        title.pack(pady=20)
-        
-        # Status Section
-        status_frame = tk.Frame(self.root, pady=20)
-        status_frame.pack(fill=tk.X)
-        
-        lbl_status = tk.Label(status_frame, textvariable=self.status_var, font=("Segoe UI", 16, "bold"), fg="gray")
-        lbl_status.pack()
-        self.lbl_status_widget = lbl_status
-        
-        # IP Link
-        lbl_url = tk.Label(status_frame, textvariable=self.url_var, font=("Segoe UI", 10, "underline"), fg="blue", cursor="hand2")
-        lbl_url.pack(pady=(5, 0))
-        lbl_url.bind("<Button-1>", lambda e: self.open_browser(self.url_var.get()))
-        
-        # Hostname Link
-        lbl_name_url = tk.Label(status_frame, textvariable=self.url_name_var, font=("Segoe UI", 10, "underline"), fg="blue", cursor="hand2")
-        lbl_name_url.pack(pady=(2, 5))
-        lbl_name_url.bind("<Button-1>", lambda e: self.open_browser(self.url_name_var.get()))
-        
-        # Alias Link
-        lbl_alias = tk.Label(status_frame, textvariable=self.alias_var, font=("Segoe UI", 10, "italic"), fg="#0066cc", cursor="hand2")
-        lbl_alias.pack(pady=(2, 5))
-        lbl_alias.bind("<Button-1>", lambda e: self.open_browser(self.alias_var.get().split(" | ")[0])) # Opens first alias
-        
-        # Controls
-        control_frame = tk.Frame(self.root, pady=10)
-        control_frame.pack(fill=tk.X)
-        
-        self.btn_start = tk.Button(control_frame, text="START SERVER", font=("Segoe UI", 12, "bold"), 
-                                   bg="#28a745", fg="white", width=20, height=2, command=self.start_server, relief="flat")
-        self.btn_start.pack(pady=5)
+    def button(self, x, y, x2, y2, text, run, fill, ink):
+        a = self.rounded(x, y, x2, y2, 14, fill=fill)
+        b = self.cv.create_text((x + x2) / 2, (y + y2) / 2, text=text, fill=ink, font=("Segoe UI Semibold", 12))
+        for t in (a, b):
+            self.cv.tag_bind(t, "<Button-1>", lambda e: run())
+            self.cv.tag_bind(t, "<Enter>", lambda e: self.cv.config(cursor="hand2"))
+            self.cv.tag_bind(t, "<Leave>", lambda e: self.cv.config(cursor=""))
+        return a, b
 
-        self.btn_stop = tk.Button(control_frame, text="STOP SERVER", font=("Segoe UI", 12, "bold"), 
-                                  bg="#dc3545", fg="white", width=20, height=2, command=self.stop_server, relief="flat", state=tk.DISABLED)
-        self.btn_stop.pack(pady=5)
-        
-        # Logs
-        log_frame = tk.LabelFrame(self.root, text="Server Logs", padx=5, pady=5)
-        log_frame.pack(fill=tk.BOTH, expand=True, padx=10, pady=10)
-        
-        self.log_text = tk.Text(log_frame, height=8, font=("Consolas", 9), state=tk.DISABLED, bg="#f8f9fa")
-        self.log_text.pack(fill=tk.BOTH, expand=True)
-        self.log("Ready.")
+    def draw(self):
+        c, cv, W = self.c, self.cv, self.W
+        a, b = [[int(c[k][i:i + 2], 16) for i in (1, 3, 5)] for k in ("top", "low")]
+        for y in range(0, self.H, 4):
+            t = y / self.H
+            cv.create_rectangle(0, y, W, y + 4, width=0, fill="#" + "".join(f"{int(p + (q - p) * t):02x}" for p, q in zip(a, b)))
+        # the town, with one window that lights up when the server is running
+        for x, x2, top, wall in ((0, 96, 470, "wall"), (96, 190, 430, "wall2"), (190, 320, 478, "wall"), (320, 404, 440, "wall2"), (404, 460, 486, "wall")):
+            cv.create_rectangle(x, top, x2, self.H, width=0, fill=c[wall])
+            for wy in range(top + 18, self.H - 14, 32):
+                for wx in range(x + 16, x2 - 18, 32):
+                    w = cv.create_rectangle(wx, wy, wx + 14, wy + 18, width=0, fill=c["off"])
+                    if (x, wy) == (96, 448) and wx == 112:
+                        self.window = w
+        cv.create_line(0, 44, 120, 66, W / 2, 74, 340, 66, W, 44, smooth=True, width=4, fill="#b0864a")
+        for dx, dy, r in ((-52, 128, 30), (-20, 108, 38), (24, 112, 36), (54, 130, 28)):
+            cv.create_oval(W / 2 + dx - r, dy - r, W / 2 + dx + r, dy + r, width=0, fill=c["neel"])
+        cv.create_rectangle(W / 2 - 52, 124, W / 2 + 54, 158, width=0, fill=c["neel"])
+        cv.create_line(W / 2 - 52, 138, W / 2 - 26, 146, W / 2, 138, W / 2 + 26, 130, W / 2 + 52, 138, smooth=True, width=5, capstyle="round", fill=c["on"])
+        for x in (W / 2 - 34, W / 2 + 28):
+            self.rounded(x, 58, x + 9, 92, 3, fill="#ecc083", outline="#996831")
+            cv.create_line(x - 1, 72, x + 10, 72, width=2, fill="#7d8797")
+        self.status = cv.create_text(W / 2, 192, font=("Segoe UI", 19, "bold"), fill=c["ink"])
+        self.note = cv.create_text(W / 2, 220, font=("Segoe UI", 10), fill=c["soft"], width=W - 60, justify="center")
+        self.main = self.button(60, 244, W - 60, 292, "", self.toggle, c["neel"], c["on"])
+        self.button(60, 302, 226, 342, "Open it", lambda: webbrowser.open(self.url), c["panel"], c["ink"])
+        self.copy = self.button(234, 302, W - 60, 342, "Copy address", self.copy_url, c["panel"], c["ink"])
+        cv.create_text(W / 2, 366, text=self.url + (f"\n{self.name}" if self.name else ""), font=("Segoe UI", 10), fill=c["ink"], justify="center")
+        self.last = cv.create_text(W / 2, 404, font=("Segoe UI", 9), fill=c["soft"], width=W - 50, justify="center")
 
-    def log(self, message):
-        self.log_text.config(state=tk.NORMAL)
-        self.log_text.insert(tk.END, f"[{time.strftime('%H:%M:%S')}] {message}\n")
-        self.log_text.see(tk.END)
-        self.log_text.config(state=tk.DISABLED)
+    def say(self, item, text):
+        self.cv.itemconfig(item, text=text)
 
-    def check_server_state(self):
-        # 1. Check if PID file exists
-        if not os.path.exists(PID_FILE):
-            self.set_offline()
+    def copy_url(self):
+        self.root.clipboard_clear()
+        self.root.clipboard_append(self.url)
+        self.say(self.copy[1], "Copied")
+        self.root.after(1500, lambda: self.say(self.copy[1], "Copy address"))
+
+    def toggle(self):
+        if time.time() < self.busy:
             return
+        self.busy = time.time() + 1.5
+        self.stop() if our_server() else self.start()
 
-        # 2. Load PIDs
-        try:
-            with open(PID_FILE, 'r') as f:
-                pids = json.load(f)
-                self.server_pids = pids
-        except:
-            self.set_offline()
+    def start(self):
+        if port_open(self.cfg["port"]):
+            self.said = f"Port {self.cfg['port']} is already in use. SajiloCloud may be running in another window."
             return
-
-        # 3. Verify if processes are actually running
-        # We use tasklist to check if the PID exists
-        running_cnt = 0
-        for name, pid in self.server_pids.items():
-            if pid and self.is_process_running(pid):
-                running_cnt += 1
-        
-        if running_cnt > 0:
-            self.set_online()
-            self.log("Server detected running in background.")
-        else:
-            self.set_offline()
-
-    def is_process_running(self, pid):
+        os.makedirs(config.DATA_DIR, exist_ok=True)
+        flags = {"creationflags": subprocess.CREATE_NO_WINDOW} if os.name == "nt" else {"start_new_session": True}
+        python = sys.executable.replace("pythonw.exe", "python.exe")
         try:
-            # Windows command to check if PID exists. 
-            cmd = f'tasklist /FI "PID eq {pid}"'
-            output = subprocess.check_output(cmd, creationflags=subprocess.CREATE_NO_WINDOW).decode()
-            # If PID exists, tasklist usually outputs the image name. If not, it says "No tasks are running..."
-            return str(pid) in output
-        except:
-            return False
+            with open(LOG, "w", encoding="utf-8") as log:
+                p = subprocess.Popen([python, SCRIPT], cwd=HERE, stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, **flags)
+            with open(STATE, "w", encoding="utf-8") as f:
+                json.dump({"pid": p.pid}, f)
+            self.said = ""
+        except OSError as e:
+            self.said = f"It couldn't start: {e}"
 
-    def save_pids(self):
-        try:
-            with open(PID_FILE, 'w') as f:
-                json.dump(self.server_pids, f)
-        except Exception as e:
-            self.log(f"Error saving state: {e}")
+    def stop(self):
+        p = our_server()
+        if p:
+            try:
+                p.terminate()
+                p.wait(4)
+            except psutil.TimeoutExpired:
+                p.kill()
+            except psutil.Error as e:
+                self.said = f"It couldn't stop: {e}"
+                return
+        if os.path.exists(STATE):
+            os.remove(STATE)
+        self.said = ""
 
-    def start_server(self):
-        self.log("Starting servers...")
-        
-        try:
-            startupinfo = subprocess.STARTUPINFO()
-            startupinfo.dwFlags |= subprocess.STARTF_USESHOWWINDOW
-            
-            # WebSocket Server
-            ws_proc = subprocess.Popen(
-                ["python", WEBSOCKET_SCRIPT],
-                cwd=os.getcwd(),
-                creationflags=subprocess.CREATE_NO_WINDOW
-            )
-            self.server_pids["ws"] = ws_proc.pid
-            
-            # small delay
-            time.sleep(1)
-            
-            # HTTP Server
-            http_proc = subprocess.Popen(
-                ["python", SERVER_SCRIPT],
-                cwd=os.getcwd(),
-                creationflags=subprocess.CREATE_NO_WINDOW
-            )
-            self.server_pids["http"] = http_proc.pid
-            
-            self.save_pids()
-            self.set_online()
-            self.log("Servers started successfully.")
-            self.update_url()
-            
-        except Exception as e:
-            self.log(f"Error starting servers: {e}")
-            self.stop_server()
+    def tick(self):
+        mine = our_server()
+        up = bool(mine) and port_open(self.cfg["port"])
+        if not mine and os.path.exists(STATE):
+            os.remove(STATE)
+            try:
+                with open(LOG, encoding="utf-8", errors="replace") as f:
+                    lines = [x.strip() for x in f.read().splitlines() if x.strip()]
+                self.said = "It stopped by itself: " + " ".join(lines[-2:])[:180]
+            except (OSError, IndexError):
+                self.said = "It stopped by itself."
+        if up != self.up:
+            self.up = up
+            self.cv.itemconfig(self.window, fill="#ffcf5c" if up else self.c["off"])
+        self.say(self.status, "On the line" if up else "Starting..." if mine else "Taken down")
+        self.say(self.note, "Anyone on your Wi-Fi can open it. You can close this window." if up else "Nobody can reach your files right now.")
+        self.say(self.main[1], "Take it down" if mine else "Put it on the line")
+        self.say(self.last, self.said)
+        self.root.after(900, self.tick)
 
-    def stop_server(self):
-        self.log("Stopping servers...")
-        
-        for name, pid in self.server_pids.items():
-            if pid:
-                try:
-                    # Force kill the process tree (important for python servers)
-                    subprocess.call(['taskkill', '/F', '/T', '/PID', str(pid)], creationflags=subprocess.CREATE_NO_WINDOW)
-                    self.log(f"Stopped {name} server (PID {pid})")
-                except Exception as e:
-                    self.log(f"Failed to stop {name}: {e}")
-        
-        self.server_pids = {"http": None, "ws": None}
-        if os.path.exists(PID_FILE):
-            os.remove(PID_FILE)
-            
-        self.set_offline()
-
-    def set_online(self):
-        self.status_var.set("ONLINE")
-        self.lbl_status_widget.config(fg="green")
-        self.btn_start.config(state=tk.DISABLED, bg="#cccccc")
-        self.btn_stop.config(state=tk.NORMAL, bg="#dc3545")
-
-    def set_offline(self):
-        self.status_var.set("OFFLINE")
-        self.lbl_status_widget.config(fg="red")
-        self.btn_start.config(state=tk.NORMAL, bg="#28a745")
-        self.btn_stop.config(state=tk.DISABLED, bg="#cccccc")
-
-    def open_browser(self, url=None):
-        target = url if url else self.url_var.get()
-        webbrowser.open(target)
-
-    def on_close(self):
-        # Just close the window, leave servers running!
-        self.root.destroy()
 
 if __name__ == "__main__":
-    root = tk.Tk()
-    app = ServerControlPanel(root)
-    root.protocol("WM_DELETE_WINDOW", app.on_close)
-    root.mainloop()
+    window = tk.Tk()
+    Panel(window)
+    window.mainloop()

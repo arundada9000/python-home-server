@@ -1,89 +1,51 @@
-import socket
+"""Announces names such as http://sajilo.local on the local network (mDNS)."""
 import logging
-from zeroconf import Zeroconf, ServiceInfo
+import socket
+
+from zeroconf import ServiceInfo, Zeroconf
+
+log = logging.getLogger("sajilocloud.names")
+
+
+def local_ip():
+    """This computer's address on the Wi-Fi. Opening a UDP socket picks the route; nothing is sent."""
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+        try:
+            s.connect(("10.255.255.255", 1))
+            return s.getsockname()[0]
+        except OSError:
+            return "127.0.0.1"
+
 
 class DNSService:
-    def __init__(self, port, aliases=None):
-        self.port = port
-        self.aliases = aliases or []
-        self.logger = logging.getLogger("DNSService")
-        
-        # Get local IP first to bind specifically to it
-        self.ip_address = self.get_local_ip()
-        print(f"[DNSService] Binding mDNS to interface: {self.ip_address}")
-        
-        # Explicitly bind to the specific interface
+    def __init__(self, port, aliases=None, ip=None):
+        self.port, self.aliases = port, list(aliases or [])
+        self.ip_address = ip or local_ip()
+        self.infos = []
         try:
             self.zeroconf = Zeroconf(interfaces=[self.ip_address])
-        except Exception:
-            self.zeroconf = Zeroconf() # Fallback to default
-            
-        self.infos = []
+        except OSError:
+            self.zeroconf = Zeroconf()
 
     def register(self):
-        """Register all aliases as mDNS services."""
-        ip_address = self.ip_address # Use the IP we bound to
-
-        try:
-            # We need the IP in bytes for zeroconf
-            ip_bytes = socket.inet_aton(ip_address)
-        except Exception as e:
-            print(f"Failed to convert IP {ip_address}: {e}")
-            return
-
+        """Announce every name. Returns the ones that worked."""
+        done = []
         for alias in self.aliases:
-            # Service type is _http._tcp.local.
-            # The instance name needs to be unique on the network, usually.
-            # We'll use the alias as the instance name.
-            name = f"{alias}._http._tcp.local."
-            
-            # Host must be fully qualified name, e.g. alias.local.
-            server_name = f"{alias}.local."
-            
-            info = ServiceInfo(
-                "_http._tcp.local.",
-                name,
-                addresses=[ip_bytes],
-                port=self.port,
-                server=server_name,
-                properties={'desc': 'SajiloCloud File Server'}
-            )
-            
+            info = ServiceInfo("_http._tcp.local.", f"{alias}._http._tcp.local.", addresses=[socket.inet_aton(self.ip_address)],
+                               port=self.port, server=f"{alias}.local.", properties={"desc": "SajiloCloud"})
             try:
                 self.zeroconf.register_service(info)
                 self.infos.append(info)
-                print(f"[DNSService] Registered http://{alias}.local:{self.port}")
-            except Exception as e:
-                print(f"[DNSService] Failed to register {alias}: {e}")
+                done.append(f"{alias}.local")
+            except Exception as e:  # usually another computer already has this name
+                log.warning("The name %s.local isn't available: %s", alias, type(e).__name__)
+        return done
 
     def unregister(self):
-        """Unregister all services."""
         for info in self.infos:
             try:
                 self.zeroconf.unregister_service(info)
-            except Exception:
-                pass
+            except Exception as e:
+                log.debug("Couldn't withdraw a name: %s", e)
+        self.infos = []
         self.zeroconf.close()
-        print("[DNSService] Unregistered all services")
-
-    def get_local_ip(self):
-        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-        try:
-            s.connect(("8.8.8.8", 80))
-            ip = s.getsockname()[0]
-        except Exception: 
-            ip = "127.0.0.1"
-        finally: 
-            s.close()
-        return ip
-
-if __name__ == "__main__":
-    # Test
-    service = DNSService(4142, ["test-server", "sajilo"])
-    service.register()
-    import time
-    try:
-        while True:
-            time.sleep(1)
-    except KeyboardInterrupt:
-        service.unregister()
