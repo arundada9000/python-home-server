@@ -4,10 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sajilocloud"
-version = "1.0.0"
-description = "A modern, self-hosted LAN file manager and real-time collaboration server."
+version = "2.0.0"
+description = "A washing line between your devices: share files, notes and drawings over your own Wi-Fi, with no internet."
 readme = "README.md"
-requires-python = ">=3.7"
+requires-python = ">=3.9"
 license = { file = "LICENSE" }
 authors = [
     { name = "Arun Neupane", email = "arunneupane0000@gmail.com" }
@@ -21,25 +21,29 @@ classifiers = [
     "Topic :: System :: Filesystems",
 ]
 dependencies = [
-    "qrcode[pil]",
-    "psutil",
-    "websockets",
-    "zeroconf",
+    "qrcode[pil]>=7.4",
+    "psutil>=5.9",
+    "websockets>=12",
+    "zeroconf>=0.100",
 ]
 
 [project.urls]
-Homepage = "https://github.com/arundada9000/sajilocloud"
-"Author Website" = "https://arunneupane.vercel.app"
-Company = "https://sajilodigital.com.np"
+Homepage = "https://github.com/arundada9000/python-home-server"
+Issues = "https://github.com/arundada9000/python-home-server/issues"
+Changelog = "https://github.com/arundada9000/python-home-server/blob/main/CHANGELOG.md"
+"Author website" = "https://arundada9000.vercel.app"
 
 [tool.setuptools]
 py-modules = [
-    "server",
-    "websocket_server",
     "api_handlers",
-    "collaborative_manager",
-    "dns_service",
     "audit_logger",
-    "temp_handler",
+    "collaborative_manager",
+    "config",
+    "dns_service",
+    "neighbours",
+    "server",
     "server_control_panel",
+    "store",
+    "textops",
+    "websocket_server",
 ]

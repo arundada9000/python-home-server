@@ -1,19 +1,12 @@
 {
   "admin_key": "CHANGE_THIS_TO_A_SECRET_KEY",
   "port": 4142,
+  "ws_port": 4143,
   "upload_root": "Home",
-  "hidden_folders": [
-    "images",
-    ".recycle_bin",
-    "server-icons",
-    "useful-info",
-    ".collaborative",
-    "commands"
-  ],
-  "aliases": [
-    "sajilo",
-    "server",
-    "arun",
-    "arundada9000"
-  ]
+  "aliases": ["sajilo"],
+  "hidden_folders": ["useful-info"],
+  "guests": { "upload": true, "edit": true, "delete": true, "purge": false },
+  "max_upload_mb": 0,
+  "cert_file": "",
+  "key_file": ""
 }
