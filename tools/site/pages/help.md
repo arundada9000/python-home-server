@@ -74,6 +74,7 @@ Sign in as admin with the `admin_key` from `config.json` to see addresses, lock 
 | Swipe a list row left | Delete it |
 | Swipe a list row right | Select it |
 | Pull the page down | Refresh |
+| Pull the rope at the right edge | Wind the page up. A long pull goes to the top |
 | Swipe a photo sideways or down | Next photo, or close |
 | Pinch or double tap a photo | Zoom |
 | Pull a sheet down | Close it |

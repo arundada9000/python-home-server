@@ -26,6 +26,7 @@ Update if you ran version 1, and change your admin key.
 - Shared chores with reminders. Tasks from the old To-do page can be brought over.
 - Search across every folder, and a find box that also runs actions.
 - Undo for deleting and moving, and restoring to the original folder.
+- A rope you can pull to get back to the top. Short tugs wind the page up, and a long one takes you all the way.
 - Press and hold, swipe, pull to refresh, pinch, drag and drop, right-click menus and keyboard shortcuts.
 - A photo, video, music and PDF viewer, and a text, code and Markdown editor that works offline.
 - The Roof page: who's here, disk, memory, recent changes, and locking a device out.

@@ -9,6 +9,7 @@ import { applyPrefs, isNight, setPref } from './prefs.js';
 import { fileKeys, files, filterSheet, newFile, newFolder, pageDrop, pick, uploadMenu } from './views/files.js';
 import { loadChores } from './views/chores.js';
 import './views/throw.js';
+import { pulley } from './pulley.js';
 import { rope } from './rope.js';
 
 const ROOMS = [['', 'Files', 'files'], ['board', 'Sheet', 'board'], ['note', 'Note', 'note'], ['chores', 'Chores', 'chores'], ['links', 'Links', 'links'], ['commands', 'Commands', 'commands'], ['roof', 'Roof', 'roof']];
@@ -23,9 +24,8 @@ const dock = h('nav', { class: 'dock', 'aria-label': 'Rooms' }, link(ROOMS[0]), 
 const down = h('div', { class: 'downline', role: 'alert' }, h('span', {}, 'The line is down. Check the server and your Wi-Fi.'), h('button', { type: 'button', onclick: () => start() }, 'Try again'));
 const houses = h('div', { style: { 'margin-top': 'auto' } }, street(1));
 const foot = h('footer', { class: 'end' }, h('span', {}, 'Made by ', h('a', { href: '/site/developer/' }, 'Arun Neupane')), h('a', { href: '/site/help/' }, 'Guide'), h('a', { href: '/site/blog/' }, 'Blog'), h('a', { href: '/site/privacy/' }, 'Privacy'), h('a', { href: '/site/terms/' }, 'Terms'), h('a', { href: 'https://github.com/arundada9000/python-home-server', target: '_blank', rel: 'noopener' }, 'GitHub'));
-// A pulley rope you tug to haul yourself back to the top.
-const pulley = h('button', { type: 'button', class: 'to-top', 'aria-label': 'Back to the top', 'data-tip': 'Pull to go up', onclick: () => { scrollTo({ top: 0, behavior: calm() ? 'auto' : 'smooth' }); feel('pulley', 'clip'); } }, art('<svg viewBox="0 0 46 280" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M14 0v262M32 0v196" stroke="var(--rope)" stroke-width="4"/><path d="M14 0v262M32 0v196" stroke="var(--rope-dark)" stroke-width="4" stroke-dasharray="2 7"/><path d="M5 248h18v12q0 14-9 14t-9-14z" fill="var(--neel)"/><path d="M14 268v-12m-4 4l4-4 4 4" stroke="var(--on-neel)" stroke-width="2.500" fill="none" stroke-linecap="round"/><g fill="var(--peg)" stroke="var(--peg-dark)"><rect x="25" y="178" width="14" height="24" rx="4"/></g></svg>'));
-app.append(top, down, main, pulley, houses, foot, dock);
+const pulleyRope = pulley();
+app.append(top, down, main, pulleyRope, houses, foot, dock);
 
 const openSettings = async () => (await import('./views/settings.js')).settings();
 const openHelp = async () => (await import('./views/help.js')).help();
@@ -82,7 +82,6 @@ on('hello', drawFace);
 let count = 0;
 on('people', () => { const n = Math.max(1, live.people.length); if (n !== count) { count = n; fill(houses, street(n)); } foot.dataset.tip = `${plural(others().length, 'other device')} on the line`; });
 
-addEventListener('scroll', () => { pulley.classList.toggle('in', scrollY > innerHeight * .9); }, { passive: true });
 document.addEventListener('click', e => { const a = e.target.closest('.nav a,.dock a'); if (a) { feel('clip'); if (a.dataset.room === room) scrollTo({ top: 0, behavior: 'smooth' }); } });
 // No browser menus on our own things. Text fields, links out and selected text keep theirs.
 document.addEventListener('contextmenu', e => { if (!e.defaultPrevented && !e.shiftKey && !e.target.closest('input,textarea,a[target],.code,.prose,pre,code') && !String(getSelection())) { e.preventDefault(); if (!layerOpen()) menu({ x: e.clientX, y: e.clientY }, [{ label: 'Find anything', icon: 'search', key: '/', run: find }, may('upload') && { label: 'Upload files', icon: 'upload', key: 'U', run: () => pick() }, may('edit') && { label: 'New folder', icon: 'newfolder', key: 'N', run: newFolder }, '-', { label: isNight() ? 'Switch to day' : 'Switch to night', icon: isNight() ? 'sun' : 'moon', key: 'D', run: night }, { label: 'How to do things', icon: 'help', key: '?', run: openHelp }, { label: 'Settings', icon: 'settings', run: openSettings }], { title: 'SajiloCloud' }); } });

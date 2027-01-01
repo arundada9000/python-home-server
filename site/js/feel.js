@@ -29,6 +29,7 @@ export const sound = {
   unclip() { tone(700, { len: .03, to: 1500, type: 'triangle', vol: .1 }); },
   flap() { hiss({ len: .16, from: 700, to: 1700, vol: .09 }); hiss({ at: .11, len: .17, from: 1400, to: 420, vol: .07 }); },
   pulley() { for (let i = 0; i < 3; i++) tone(820 + i * 70, { at: i * .07, len: .05, to: 980 + i * 80, vol: .035 }); },
+  creak(t) { tone(150 + t * 190, { len: .07, to: 210 + t * 260, type: 'triangle', vol: .09 }); tone(1500 + t * 500, { at: .03, len: .02, to: 900, vol: .04 }); },
   splash() { hiss({ len: .28, from: 1700, to: 340, vol: .13, q: .5 }); tone(420, { at: .09, len: .13, to: 860, vol: .07 }); },
   landed() { [523, 659, 880].forEach((f, i) => tone(f, { at: i * .07, len: .24, vol: .08 })); },
   no() { tone(200, { len: .12, to: 140, type: 'triangle', vol: .16 }); tone(150, { at: .11, len: .16, to: 105, type: 'triangle', vol: .14 }); },
