@@ -104,7 +104,8 @@ def app_schema(url):
 
 def crumbs(up, here, blog=False):
     """The way back, above the title."""
-    return f'<nav class="crumbs" aria-label="Where you are"><a href="{up}">Home</a>{blog and '<a href="' + up + 'blog/">Blog</a>' or ""}<span aria-current="page">{e(here)}</span></nav>'
+    middle = f'<a href="{up}blog/">Blog</a>' if blog else ""
+    return f'<nav class="crumbs" aria-label="Where you are"><a href="{up}">Home</a>{middle}<span aria-current="page">{e(here)}</span></nav>'
 
 
 def page(url, path, title, desc, body, *, schema=(), kind="website", current="", image="og.png", extra="", dark=False):
