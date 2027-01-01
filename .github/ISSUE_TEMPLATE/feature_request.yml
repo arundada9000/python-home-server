@@ -1,0 +1,21 @@
+name: An idea
+description: Something SajiloCloud should do
+labels: [enhancement]
+body:
+  - type: textarea
+    id: moment
+    attributes:
+      label: When did you wish for it?
+      description: Describe the moment. What were you trying to do, and with whom?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should happen?
+    validations:
+      required: true
+  - type: textarea
+    id: now
+    attributes:
+      label: What do you do today instead?

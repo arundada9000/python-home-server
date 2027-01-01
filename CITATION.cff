@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you mention SajiloCloud, please cite it like this."
+title: SajiloCloud
+type: software
+version: 2.0.0
+date-released: 2027-01-01
+authors:
+  - family-names: Neupane
+    given-names: Arun
+    alias: arundada9000
+    email: arunneupane0000@gmail.com
+    website: https://arundada9000.vercel.app
+repository-code: https://github.com/arundada9000/python-home-server
+abstract: A file manager and shared space for one Wi-Fi network, with no cloud and no accounts.
+license-url: https://github.com/arundada9000/python-home-server/blob/main/LICENSE

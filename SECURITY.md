@@ -1,57 +1,40 @@
-# Security Policy
+# Security
 
-## Supported Versions
+SajiloCloud is made for networks you trust: a home, a classroom, a small office.
 
-SajiloCloud is proprietary software under active development. Only the latest
-release on the `main` branch receives security fixes.
+## Report a problem
 
-| Version | Supported |
-|---------|-----------|
-| `main` (current) | |
-| Older releases | |
+Please don't open a public issue. Write to [arunneupane0000@gmail.com](mailto:arunneupane0000@gmail.com) with what you found, how to repeat it, and what someone could do with it. You'll get an answer within seven days. Please keep it private until it's fixed.
 
-## Reporting a Vulnerability
+Only the newest version on `main` gets fixes.
 
-**Do not open a public issue for security problems.** Report vulnerabilities
-privately to the maintainer:
+## If you ran version 1
 
-- **Email:** [arunneupane0000@gmail.com](mailto:arunneupane0000@gmail.com)
-- **GitHub:** https://github.com/arundada9000
+**Update, then change your admin key.** Version 1 let anyone on the network:
 
-Include in your report:
+- download `config.json`, with the admin key inside, and the program's own code,
+- read files outside the shared folder with a specially written address,
+- erase files outside the wash bucket,
+- and let another website you visited change your files.
 
-1. A description of the vulnerability and its impact.
-2. Steps to reproduce (without exposing sensitive data).
-3. Affected endpoints/files, if known.
-4. Your contact details (optional).
+Version 2 was rewritten to close these. `tests/test_security.py` tries each one on every change.
 
-You will receive a response within **7 days**. We ask that you do not disclose
-the issue publicly until it has been addressed.
+## What it protects
 
-## Security Notes for Users
+- Visitors only reach the shared folder and the app's own pages. Paths that try to leave are refused.
+- Requests from other websites can't change anything.
+- Uploaded web pages open in a sandbox, away from the app.
+- Text from people is never treated as code on the page.
+- The admin sign-in is a cookie scripts can't read. Wrong keys are slowed down and listed.
 
-SajiloCloud is designed for **trusted local networks only**.
+## What it doesn't
 
-- The server binds to `0.0.0.0` - anything on your LAN can reach it.
-- `config.json` contains the **admin key** and must **never** be committed or shared.
-- The admin key (`show_hidden` parameter) grants visibility of hidden folders.
-- There is **no TLS** - do not expose the server to the public internet without
- putting it behind a reverse proxy (HTTPS), a VPN, and proper authentication.
-- Deleting to the recycle bin is reversible; **purge** is permanent.
-- If you expose this software remotely, you do so **at your own risk** and are
- responsible for additional hardening (see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)).
+- There are no user accounts. Guests can do whatever `guests` in `config.json` allows.
+- Without HTTPS, someone on the same Wi-Fi with the right tools could read what passes by. [Turn on HTTPS](docs/DEPLOYMENT.md#https).
+- Locking out a device works by address. A determined person can change theirs.
+- Files aren't encrypted on the disk.
+- It isn't built for the open internet. Don't forward its ports.
 
-## Secrets in This Repo
+## Keep these private
 
-The following files contain or can contain sensitive values and are
-**git-ignored** - verify with `git status` that none are ever staged:
-
-| File | Contains |
-|------|----------|
-| `config.json` | `admin_key` (password) |
-| `data/activity_log.json` | Access history |
-| `data/comments.json` | User comments |
-| `Home/qr.png` | LAN QR code (not secret, but generated) |
-
-If you believe a secret was accidentally committed, rotate it and contact the
-maintainer immediately.
+Git ignores them. Check with `git status` before you commit: `config.json`, everything in `data/`, everything in `Home/` except `useful-info`, and any `.pem` or `.key` file.

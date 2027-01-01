@@ -1,0 +1,49 @@
+name: Something's broken
+description: Tell us what went wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: And what did you expect instead? Pictures help.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we make it happen again?
+      placeholder: |
+        1. Open a folder with a video in it
+        2. Press and hold the video
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Shown at the bottom of Settings.
+      placeholder: 2.0.0
+    validations:
+      required: true
+  - type: input
+    id: server
+    attributes:
+      label: The computer running it
+      placeholder: Windows 11, Python 3.13
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: The device and browser with the problem
+      placeholder: Pixel 8, Chrome
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Messages from the server's window
+      description: Remove your admin key and anything private.
+      render: text

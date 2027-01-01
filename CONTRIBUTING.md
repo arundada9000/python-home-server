@@ -1,81 +1,39 @@
-# Contributing to SajiloCloud
+# Contributing
 
-First off - thank you for your interest! Because SajiloCloud is **proprietary software**, the standard open-source contribution flow works a little differently here. Please read this page before doing anything.
+SajiloCloud is proprietary, so this works a little differently from open source.
 
-## License Notice - Read First
+## Ask first
 
-SajiloCloud is **not free for use** and requires **explicit written permission** from the copyright holder for *every* use - including copying, modifying, and contributing code.
+Using, changing or contributing to the code needs written permission. Write to [Arun Neupane](mailto:arunneupane0000@gmail.com) and say what you'd like to do. Contributions become part of the project and belong to the copyright holder. See [LICENSE](LICENSE).
 
-Before you fork, clone, or submit anything:
+You don't need permission to read the code, report a bug or suggest an idea.
 
-1. Contact **Arun Neupane** - [arunneupane0000@gmail.com](mailto:arunneupane0000@gmail.com)
-2. Explain what you'd like to do (use, modify, contribute).
-3. Wait for written approval.
+## Report a bug
 
-Submitting a contribution does **not** grant you any rights to the project. All contributions become the property of the copyright holder. If you were invited to contribute, you'll receive explicit permission along with the invitation.
+Use the [bug form](https://github.com/arundada9000/python-home-server/issues/new/choose). The steps that lead to it matter most. For security problems, follow [SECURITY.md](SECURITY.md).
 
-## Ways to Contribute
+## Change the code
 
-### 1. Report Bugs
-If the project owner has granted you access, and you find a bug:
+1. Read [Development](docs/DEVELOPMENT.md) and [Design](docs/DESIGN.md).
+2. Keep the change small and about one thing.
+3. Never test on real files. Development explains how to run a safe copy.
+4. Run the three checks:
 
-- Search the issue tracker first to avoid duplicates.
-- Open a bug report using the [Bug Report template](.github/ISSUE_TEMPLATE/bug_report.md).
-- Include: OS + Python version, exact steps to reproduce, expected vs. actual behavior, and any terminal output.
+   ```bash
+   python -m unittest discover -s tests -t .
+   node tests/merge_check.mjs
+   python tests/check_site.py
+   ```
 
-### 2. Suggest Features
-- Open a [Feature Request](.github/ISSUE_TEMPLATE/feature_request.md).
-- Describe the problem you're solving and a concrete proposal.
+5. Open a pull request against `main`.
 
-### 3. Write Documentation
-Documentation fixes are always welcome (with permission). Keep the tone practical and beginner-friendly.
+## House style
 
-### 4. Submit Code
-Once you have written permission and a task is agreed with the maintainer:
+- Python: standard library first, four spaces. JavaScript: plain modules, two spaces, no build step.
+- Nothing may load from the internet while the app runs.
+- No browser dialogs. Use `ask`, `sheet` and `menu` from `web/js/ui.js`.
+- Everything works with a keyboard, a mouse and a thumb, and with movement turned off.
+- Comments say why, not what.
+- Commit messages start with `feat:`, `fix:`, `docs:`, `test:`, `ci:` or `chore:`.
 
-1. Create a feature branch: `git checkout -b feat/your-feature`
-2. Follow the [Developer Guide](docs/DEVELOPMENT.md).
-3. Keep changes small and focused.
-4. Test that both servers start cleanly:
- ```bash
- python server.py
- python websocket_server.py
- ```
-5. Commit with a clear message and open a PR against `main`.
-
-## Code Style
-
-- **Python:** 4-space indentation, standard library first, keep dependencies minimal.
-- **JavaScript:** 2-space indentation, vanilla ES6+, no build step.
-- **HTML/CSS:** follow existing class conventions in `styles.css`.
-- **No comments** unless they explain *why* (not *what*).
-- Never commit `config.json`, `data/*`, or anything generated at runtime.
-
-## Commit Convention
-
-Use conventional prefixes so history stays readable:
-
-```
-feat: add new feature
-fix: fix a bug
-docs: documentation only
-chore: tooling / housekeeping
-build: dependency or build changes
-refactor: code change with no behavior change
-test: add/update tests
-ci: CI configuration
-```
-
-## Before You Open a PR
-
-- Run `python server.py` and `python websocket_server.py` - both must start without errors.
-- Run `git status` and make sure **no** runtime files (`config.json`, `server_debug.log`, `Home/**`, `data/*`) are staged.
-- Reference the issue your PR closes: `Closes #12`.
-
-## Questions?
-
-Open a discussion or email the maintainer. Please be patient - responses are typically fastest between 1 AM and 3 AM Nepal time (UTC+5:45). 
-
----
-
-*SajiloCloud is maintained by [Arun Neupane](https://github.com/arundada9000).*
+Answers come fastest between 1 and 3 in the morning, Nepal time.

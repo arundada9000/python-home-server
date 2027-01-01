@@ -6,44 +6,44 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
-  syntax-check:
-    name: Python syntax check (3.10 & 3.12)
-    runs-on: ubuntu-latest
+  tests:
+    name: Tests (Python ${{ matrix.python }}, ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.10", "3.12", "3.13"]
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.10", "3.13"]
+        include:
+          - os: ubuntu-latest
+            python: "3.9"
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v6
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v6
         with:
-          python-version: ${{ matrix.python-version }}
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m compileall -q . -x "Home|data"
+      - run: python -m unittest discover -s tests -t . -v
 
-      - name: Compile all Python modules
-        run: |
-          python -m compileall -q api_handlers.py audit_logger.py collaborative_manager.py dns_service.py server.py websocket_server.py temp_handler.py repro_mdns.py
-
-  dependency-check:
-    name: Dependency sanity
+  web:
+    name: Web code and website
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python 3.10
-        uses: actions/setup-python@v6
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          python-version: "3.10"
-
-      - name: Install dependencies
-        run: |
-          pip install --quiet -r requirements.txt
-
-      - name: Import smoke test (HTTP server stack)
-        run: |
-          python -c "import api_handlers, audit_logger, collaborative_manager, server"
-          python -c "import websocket_server"
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: for f in web/js/*.js web/js/views/*.js web/sw.js tools/site/site.js; do node --check --input-type=module < "$f" || exit 1; done
+      - name: Check that two people's edits always merge the same way
+        run: node tests/merge_check.mjs
+      - name: Check links, schema and the offline file list
+        run: python3 tests/check_site.py
