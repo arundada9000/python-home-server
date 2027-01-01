@@ -1,11 +1,61 @@
 # Changelog
 
-All notable changes to **SajiloCloud** are documented here.
+What changed in SajiloCloud. The newest version is first. Version numbers follow [Semantic Versioning](https://semver.org).
 
-Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
-This project is **proprietary** - see [LICENSE](LICENSE).
+## [2.0.0] - 2027-01-01
 
----
+The whole app was rebuilt around one idea: a local network is a washing line between houses.
+
+### Security
+
+Update if you ran version 1, and change your admin key.
+
+- Fixed: anyone could download `config.json`, with the admin key, and the program's code.
+- Fixed: a specially written address could read any file on the drive.
+- Fixed: erasing and listing could reach outside the shared folder.
+- Fixed: another website could change your files through your browser.
+- Uploaded web pages now open in a sandbox.
+- There's no built-in admin key any more. Without one of your own, a new key is made each run.
+
+### Added
+
+- A new interface with day and night skies, drawn illustrations, sounds, vibration, wind, and a peg for a pointer. Each can be turned off.
+- Uploads in pieces that continue after the connection drops, and whole-folder uploads.
+- Throw a file or message to one person.
+- A shared note where several people can type at once, and a shared sheet that's saved.
+- Shared chores with reminders. Tasks from the old To-do page can be brought over.
+- Search across every folder, and a find box that also runs actions.
+- Undo for deleting and moving, and restoring to the original folder.
+- Press and hold, swipe, pull to refresh, pinch, drag and drop, right-click menus and keyboard shortcuts.
+- A photo, video, music and PDF viewer, and a text, code and Markdown editor that works offline.
+- The Roof page: who's here, disk, memory, recent changes, and locking a device out.
+- Settings for what guests may do, a size limit, and HTTPS.
+- Installing as an app, with an offline page, plus drawn pages for errors and missing files.
+- A website with a guide, nine articles, and developer, privacy and terms pages.
+- Automated tests for files, security, live tools and pages.
+
+### Changed
+
+- One program does everything. `websocket_server.py` no longer runs by itself.
+- Nothing loads from the internet any more. The Monaco editor was replaced by a small built-in one.
+- Erasing for good needs the admin key, unless you allow guests to do it.
+- The control panel was redrawn. It only stops a server it started.
+- Shared files moved to `/files/`. Old links still work.
+- Python 3.9 is the oldest supported version.
+
+### Fixed
+
+- The server crashed at startup when its output wasn't a modern terminal, for example from the control panel.
+- Drawings disappeared when everyone left.
+- Two people typing in the note overwrote each other.
+- Restored files always went to the top folder.
+- Seeking in a video loaded the whole file into memory.
+- The Dependabot file had broken indentation, so it never ran.
+
+### Removed
+
+- `temp_handler.py` and `repro_mdns.py`, which nothing used.
+- `Home/Dashboard.json` from the repository. It held personal links.
 
 ## [1.0.0] - 2025-09-30
 
@@ -33,12 +83,3 @@ This project is **proprietary** - see [LICENSE](LICENSE).
 - File uploads no longer depend on the `cgi` module (removed in Python 3.13).
  A streaming multipart parser replaces `cgi.FieldStorage`, so the server now
  runs on Python 3.7 through 3.14+.
-
----
-
-## Backlog (planned)
-
-- HTTPS support via reverse-proxy guide.
-- User accounts & per-user folders.
-- Upload resumable / chunked support.
-- Docker deployment recipe.

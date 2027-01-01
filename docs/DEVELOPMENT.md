@@ -1,175 +1,57 @@
-# Developer Guide
+# Development
 
-For anyone granted permission to work on the SajiloCloud codebase.
+Working on SajiloCloud needs permission first. See [CONTRIBUTING](../CONTRIBUTING.md).
 
-> **First, read [CONTRIBUTING.md](../CONTRIBUTING.md).** SajiloCloud is
-> proprietary - you need explicit written permission from the maintainer before
-> modifying or contributing.
+## Run a safe copy
 
----
+Never test on real files. Point a second copy at a scratch folder:
 
-## Repository layout
-
-```
-server.py # Entry point - HTTP server, routing, static files
-websocket_server.py # Entry point - real-time collaboration server
-api_handlers.py # REST API handlers (one function per endpoint)
-collaborative_manager.py # Canvas/scratchpad persistence (JSON on disk)
-dns_service.py # mDNS (.local) registration via zeroconf
-audit_logger.py # Writes data/activity_log.json (last 100 entries)
-temp_handler.py # Portal data helper (used by api_handlers)
-server_control_panel.py # Desktop GUI (Tkinter) that spawns the servers
-repro_mdns.py # Standalone mDNS repro/debug script
-app.js # Frontend logic (vanilla ES6+)
-index.html # SPA shell
-styles.css # All styling (glassmorphism, dark/light)
-modules/collaborative/ # Canvas + scratchpad frontend modules
-images/icons/ # Favicons & site icons
-Home/ # Runtime user data (git-ignored)
-data/ # Runtime logs (git-ignored)
-docs/ # Documentation
+```json
+{ "admin_key": "dev-only", "port": 4742, "ws_port": 4743, "upload_root": "C:/scratch/Home" }
 ```
 
----
-
-## Core concepts
-
-### 1. No frameworks - small, explicit handlers
-
-`server.py` subclasses `SimpleHTTPRequestHandler`. Routing is a chain of
-`if / elif` on the path:
-
-```python
-if path == "/api/list":
- api_handlers.handle_list(self, parsed, UPLOAD_ROOT, ADMIN_KEY, HIDDEN_FOLDERS, safe_join)
+```powershell
+$env:SAJILOCLOUD_CONFIG = "C:/scratch/config.json"; $env:SAJILOCLOUD_DATA = "C:/scratch/data"; python server.py
 ```
 
-Every handler in `api_handlers.py` is a standalone function - easy to read, easy
-to test.
+There's no build step. Edit a file in `web/` and reload.
 
-### 2. Path safety is non-negotiable
+## The folders
 
-All user-supplied paths go through `safe_join()` (server.py):
+| Folder | What's inside |
+|---|---|
+| `web/css/line.css` | Colours, type, dialogs and drawings, shared with the website |
+| `web/css/app.css` | The app's own layout |
+| `web/js/art.js` | Every illustration, drawn in code |
+| `web/js/ui.js` | Alerts, sheets, menus, toasts. Never use browser dialogs. |
+| `web/js/feel.js` | Sounds, vibration and wind |
+| `web/js/views/` | One file for each room |
+| `tools/site/` | Website pages and posts, in Markdown |
+| `site/` | The built website. Don't edit it by hand. |
+| `tests/` | Checks |
 
-```python
-def safe_join(base, *paths):
- final_path = os.path.normpath(os.path.join(base, *paths))
- if not final_path.startswith(base): # (Windows uses .lower())
- raise ValueError(...)
-```
+## Add a room
 
-**Never** write a handler that builds a filesystem path from user input without
-going through `safe_join`. This is the main defense against path-traversal.
+1. Make `web/js/views/garden.js` that exports `garden(el)`. Return a function that cleans up.
+2. Add it to `ROOMS` in `web/js/app.js`.
+3. Add its file to the list in `web/sw.js`. The site check fails if you forget.
 
-### 3. Everything important is git-ignored
+## Write a post
 
-`config.json`, `Home/**`, `data/*` are runtime data. The repo must always boot
-from a fresh clone with defaults. If you add new runtime artifacts, ignore them.
+Add a file to `tools/site/posts/`, starting with `title`, `description`, `date`, `cloth` and `answer` lines and then an empty line. Run `python tools/build_site.py`.
 
-### 4. Shared manager for persistence
-
-`CollaborativeManager` owns `Home/.collaborative/` - both servers use the same
-class, so HTTP saves and WebSocket sessions stay consistent.
-
----
-
-## Environment setup
+## Check your work
 
 ```bash
-git clone https://github.com/arundada9000/sajilocloud.git
-cd sajilocloud
-pip install -r requirements.txt
+python -m unittest discover -s tests -t .
+node tests/merge_check.mjs
+python tests/check_site.py
 ```
 
----
+## Before a release
 
-## Running during development
-
-```bash
-# HTTP server (auto-reload by restarting)
-python server.py
-
-# WebSocket server (for collaborative features)
-python websocket_server.py
-```
-
-There's no auto-reloader - restart the process after Python changes. For frontend
-changes, just refresh the browser (no build step).
+Change `VERSION` in `config.py`, `version` in `pyproject.toml` and `CACHE` in `web/sw.js`, then write the changelog.
 
 ---
 
-## Testing
-
-There is **no test framework** currently. Before you submit anything, at minimum:
-
-1. **Boot test** - both servers start with no errors:
- ```bash
- python server.py
- python websocket_server.py
- ```
-2. **Sanity test** - from a fresh clone, delete `config.json` and confirm the
- server still starts (defaults).
-3. **Path test** - hit `/api/list?path=../../etc` and confirm a `500`/`404`,
- never a file leak.
-4. **Smoke test** - upload -> rename -> delete -> restore -> purge through the UI.
-
-A CI workflow runs a syntax check on every push - see
-[`.github/workflows/ci.yml`](../.github/workflows/ci.yml).
-
----
-
-## Code style
-
-- **Python:** 4-space indent, stdlib-first, `black`-adjacent formatting.
-- **JavaScript:** 2-space indent, vanilla ES6+, template literals.
-- **HTML/CSS:** follow `styles.css` conventions (CSS variables, classes).
-- **Comments:** only when they explain *why*.
-- **Error handling:** handlers catch `Exception`, log via `print`, and return a
- meaningful status - follow that pattern.
-
----
-
-## Adding an API endpoint (checklist)
-
-1. Add a handler function in `api_handlers.py` (e.g. `handle_my_thing`).
-2. Route it in `server.py` - add `elif` branches in `do_GET` and/or `do_POST`.
-3. Pass only what it needs (`UPLOAD_ROOT`, `safe_join`, managers).
-4. Use `safe_join` for any path input.
-5. Document it in [API.md](API.md).
-6. Boot-test both servers, then run the sanity tests above.
-
----
-
-## Adding a collaborative feature
-
-1. Persistence: add a method to `CollaborativeManager`.
-2. WebSocket: extend `websocket_server.py` message handling (rooms/broadcast).
-3. Frontend: extend `modules/collaborative/`.
-4. Optional HTTP save endpoint: `handle_collaborative_save` pattern in `api_handlers.py`.
-5. Document in [COLLABORATIVE.md](COLLABORATIVE.md).
-
----
-
-## Dependency policy
-
-Keep the dependency list minimal (see `requirements.txt` / `pyproject.toml`):
-
-| Package | Where used | Required? |
-|---------|-----------|-----------|
-| `qrcode[pil]` | QR generation | yes |
-| `psutil` | system stats | yes |
-| `websockets` | collaboration server | yes (that feature) |
-| `zeroconf` | `.local` domains | no (degrades gracefully) |
-
-Prefer the Python standard library for everything else.
-
----
-
-## Commit & PR flow
-
-1. Branch from `main`: `git checkout -b feat/your-feature`
-2. Commit with [conventional prefixes](../CONTRIBUTING.md#commit-convention).
-3. Open a PR using the [template](../.github/PULL_REQUEST_TEMPLATE.md).
-
-> Remember: this project is **proprietary**. Only contribute what the
-> maintainer has explicitly approved.
+SajiloCloud is made by [Arun Neupane](https://arundada9000.vercel.app). [All documents](README.md)

@@ -1,159 +1,42 @@
-# How It Works
+# How it works
 
-An end-to-end tour of SajiloCloud's architecture, from terminal to browser tab.
-
----
-
-## System overview
-
-SajiloCloud is made of **two Python servers** plus a **vanilla-JS frontend**:
-
-```
-+-------------------------------------------------------------+
-|  YOUR COMPUTER                                               |
-|                                                             |
-|  +-------------------------+   +------------------------+   |
-|  |  HTTP Server            |   |  WebSocket Server      |   |
-|  |  server.py :4142        |   |  websocket_server.py   |   |
-|  |  - static files         |   |  :4143                 |   |
-|  |  - REST API             |   |  - collab rooms        |   |
-|  |  - file operations      |   |  - broadcast events    |   |
-|  +------------+------------+   +-----------+------------+   |
-|               |                          |                 |
-|               v                          v                 |
-|  +--------------------------------------------------+      |
-|  |  Shared data                                      |      |
-|  |  Home/              -> user files                 |      |
-|  |  data/              -> activity log, comments     |      |
-|  |  Home/.recycle_bin/ -> soft-deleted items         |      |
-|  |  Home/.collaborative/ -> canvases and scratchpads |      |
-|  +--------------------------------------------------+      |
-|                                                             |
-|  mDNS: dns_service.py registers http://<alias>.local        |
-+-------------------------------------------------------------+
+```text
+ phone, laptop, tablet
+        |
+        |  HTTP  :4142   pages, files, API
+        |  WS    :4143   who's here, sheet, note, throwing
+        v
+   server.py  (one process)
+     |- api_handlers.py       every /api/ request
+     |- websocket_server.py   the live hub, in its own thread
+     |- store.py              safe paths, locks, atomic writes
+     |- neighbours.py         devices and the block list
+     |- audit_logger.py       the last 500 changes
+     '- dns_service.py        .local names
+        |
+   Home/   your files          data/   chores, note, sheet, logs
 ```
 
----
+## Files
 
-## Startup sequence
+Every path from a visitor goes through `store.resolve`, which refuses anything that would leave the shared folder, including `..`, drive letters, Windows device names and links that point outside. Shared files are served under `/files/`. The app's own code comes from `web/`, and nothing else in the project folder can be reached.
 
-When you run `python server.py`:
+Uploaded web pages open in a sandbox, so a page someone uploads can't act as the app.
 
-1. `load_config()` reads `config.json` (or falls back to defaults).
-2. Constants are derived - `UPLOAD_ROOT` (`Home/`), `QR_FILE`, `RECYCLE_BIN`.
-3. Missing folders are auto-created:
- - `Home/` (upload root)
- - `Home/.recycle_bin/` (recycle bin)
- - `Home/.collaborative/canvases` & `scratchpads` (via `CollaborativeManager`)
-4. A **QR code** is generated and saved to `Home/qr.png`.
-5. If `zeroconf` is installed and `aliases` exist, each alias is registered as
- `http://<alias>.local`.
-6. The threaded HTTP server starts listening on `0.0.0.0:<port>`.
+## Uploads
 
-No database, no migrations, no external services. If it can create folders, it runs.
+The browser cuts a file into 4 MB pieces and sends each with its position. The server keeps an unfinished file in `data/parts` and answers with how much it has. After a break the browser asks, and continues from there. A finished file is moved into place in one step, under a free name if the name is taken.
 
----
+## Live tools
 
-## Request flow - a page load
+One WebSocket per tab. [Live tools](COLLABORATIVE.md) has the details.
 
-```
-Browser --- GET / -------------------------------------------> server.py
-    |
-    v
-rel_path = "index.html"
-serve_static_file(index.html) --- 200 OK
-Browser <----------------------- html + css + js -----------------/
-```
+## The page
 
-Static files are looked up in this order:
-1. Project root (e.g. `/app.js`, `/styles.css`)
-2. `Home/` upload root (e.g. `/some-uploaded-file.png`)
+Plain ES modules, loaded as needed. `app.js` is the frame and the router. Each room is a file in `web/js/views`. All text is added as text, never as HTML, and a strict content policy blocks outside code.
+
+`sw.js` keeps a copy of the app, never your files, so it can open and explain itself when the server is off.
 
 ---
 
-## Request flow - the file browser
-
-```
-Browser --- GET /api/list?path=docs&show_hidden=<key> --------> server.py
-    |
-    v
-api_handlers.handle_list()
-- safe_join prevents path escapes
-- scandir reads entries
-- hidden folders filtered (unless show_hidden matches admin_key)
-    |
-JSON {path, items:[...]}
-Browser <------------------------------- response -----------------/
-```
-
-The key security detail: **every** path is passed through `safe_join()`, which
-normalizes the path and rejects anything that escapes `UPLOAD_ROOT` - so
-`../..` tricks can't read files outside `Home/`.
-
----
-
-## File operations map
-
-| UI action | REST call | What happens on disk |
-|-----------|-----------|----------------------|
-| Upload | `POST /api/upload` | Writes to `Home/<path>`; duplicate names get a timestamp suffix |
-| Delete | `POST /api/delete` | `shutil.move` -> `Home/.recycle_bin/` (soft delete) |
-| Batch delete | `POST /api/batch_delete` | Same, for many items |
-| Restore | `POST /api/restore` | Moves back, stripping the timestamp prefix |
-| Purge | `POST /api/purge` | **Permanently** removes from recycle bin |
-| Rename/Move | `POST /api/rename` | `os.rename` (+ creates target dir) |
-| Zip | `POST /api/zip` | Streams a ZIP directly to the browser |
-| Save JSON | `POST /api/save_json` | Writes the editor's content to `Home/` |
-
-Every mutation logs to `data/activity_log.json` via `audit_logger`.
-
----
-
-## Real-time collaboration flow
-
-```
-Phone & Laptop on same Wi-Fi
-    |  HTTP /collaborative/*
-    |
-    |  +----------------------------------+
-    +->|  WebSocket Server                |
-       |  websocket_server.py :4143       |
-       |  - rooms: set of sockets         |
-       |  - on message -> broadcast       |
-       |  - periodic/on-demand save       |
-       |  - writes Home/.collaborative/   |
-       +----------------------------------+
-
-- Every connected user gets a color so strokes are identifiable.
-- Sessions persist as JSON in `Home/.collaborative/`.
-- The WebSocket server re-uses `CollaborativeManager` for storage.
-
-See [COLLABORATIVE.md](COLLABORATIVE.md) for usage and [API.md](API.md) for messages.
-
----
-
-## Data layout
-
-| Path | Purpose | Git status |
-|------|---------|------------|
-| `config.json` | Settings + secret | ignored |
-| `Home/` | Uploaded user files | ignored (except app pages) |
-| `Home/.recycle_bin/` | Soft-deleted files | ignored |
-| `Home/.collaborative/` | Canvas/scratchpad sessions | ignored |
-| `Home/qr.png` | Generated QR | ignored |
-| `data/activity_log.json` | Last 100 audit entries | ignored |
-| `data/comments.json` | File comments | ignored |
-
-Everything the server needs to *run* is re-creatable; everything *user-created*
-is git-ignored. That's why a fresh clone boots cleanly.
-
----
-
-## Technology notes
-
-- **Zero heavy frameworks** - `http.server` + `ThreadingMixIn` gives concurrency
- without Flask/Django.
-- **Vanilla JS frontend** - no build step; open the source and edit.
-- **JSON persistence** - simple, human-readable, no DB to install.
-- **Optional mDNS** - degrades gracefully: no `zeroconf` -> no `.local` names,
- everything else still works.
+SajiloCloud is made by [Arun Neupane](https://arundada9000.vercel.app). [All documents](README.md)

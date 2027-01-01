@@ -1,115 +1,62 @@
-# Installation Guide
+# Installation
 
-Detailed, platform-by-platform installation for SajiloCloud.
+## What you need
 
-## Prerequisites
+- Python 3.9 or newer.
+- A router or hotspot that connects your devices. The internet is only needed to install.
+- Written permission to use SajiloCloud. See [LICENSE](../LICENSE).
 
-| Requirement | Minimum | Notes |
-|-------------|---------|-------|
-| Python | 3.7 | 3.10+ recommended |
-| OS | Windows 10/11, macOS, or Linux | Any OS with Python works |
-| Network | Wi-Fi or Ethernet LAN | Devices must share the network |
-| `pip` | included with Python | Verify with `pip --version` |
+It's built on Windows 11. The automated tests also run on Ubuntu. macOS should work and isn't tested.
 
-> SajiloCloud is **proprietary software** - by installing and running it you
-> acknowledge the [LICENSE](../LICENSE) terms and that use requires written
-> permission from the copyright holder.
+## Windows
 
----
+1. Install Python from [python.org](https://www.python.org) and tick **Add Python to PATH**.
+2. Open PowerShell in the folder you want it in:
 
-## 1. Install Python
+   ```powershell
+   git clone https://github.com/arundada9000/python-home-server.git
+   cd python-home-server
+   pip install -r requirements.txt
+   ```
 
-### Windows
-1. Download from https://www.python.org/downloads/
-2. Run the installer and **tick "Add Python to PATH"**.
-3. Verify:
- ```cmd
- python --version
- ```
+3. Double-click `Start App.bat`, or run `python server.py`.
+4. When the firewall asks, allow **Private networks**.
 
-### macOS
-```bash
-brew install python3
-# or
-python3 --version
-```
-
-### Linux (Debian/Ubuntu)
-```bash
-sudo apt update && sudo apt install -y python3 python3-pip
-python3 --version
-```
-
----
-
-## 2. Get the code
+## Linux and macOS
 
 ```bash
-git clone https://github.com/arundada9000/sajilocloud.git
-cd sajilocloud
-```
-
-Or download & extract the ZIP from GitHub.
-
----
-
-## 3. Install dependencies
-
-```bash
+git clone https://github.com/arundada9000/python-home-server.git
+cd python-home-server
+python3 -m venv .venv
+. .venv/bin/activate
 pip install -r requirements.txt
-```
-
-This installs:
-
-| Package | Why it's needed |
-|---------|-----------------|
-| `qrcode[pil]` | Generates the QR code + saves it to `Home/qr.png` |
-| `psutil` | CPU / RAM / disk monitoring on the dashboard |
-| `websockets` | Real-time collaborative canvas/scratchpad server |
-| `zeroconf` | Registers friendly `.local` domains (mDNS) |
-
-> **Optional packages** - if `zeroconf` is missing, the server still runs; it
-> simply won't register `.local` names. Everything else is required.
-
----
-
-## 4. Create your config (recommended)
-
-The server runs with sane defaults even with **no** `config.json`. But to set
-your own port, admin key, and domain aliases:
-
-```bash
-cp config.json.example config.json
-```
-
-Then edit `config.json` - see the [Configuration reference](CONFIGURATION.md).
-
-> `config.json` contains a **secret admin key** and is git-ignored. Never
-> commit it.
-
----
-
-## 5. Verify the installation
-
-```bash
 python server.py
 ```
 
-Expected output:
+The control panel also needs Tk. On Debian and Ubuntu, that's `sudo apt install python3-tk`.
 
-```
-Scan to connect to the server:
-[Q R code drawn with letters]
-[21:00:00] Server started at http://192.168.1.5:4142
+## The packages
+
+| Package | Used for | Without it |
+|---|---|---|
+| `websockets` | The note, the sheet, throwing, who's here | Files still work, and live tools are off |
+| `qrcode[pil]` | QR codes and photo previews | The rest works |
+| `psutil` | Memory and processor tanks, the control panel | Needed by the control panel |
+| `zeroconf` | Names such as `sajilo.local` | Numeric addresses still work |
+
+## Updating
+
+```bash
+git pull
+pip install -r requirements.txt
 ```
 
-Open `http://localhost:4142`. If the page loads, **installation succeeded**.
-Press `Ctrl+C` in the terminal to stop.
+Your files, `config.json` and the `data` folder aren't touched. Coming from version 1, change your `admin_key`, because that version could leak it.
+
+## Removing it
+
+Delete the folder. Move your files out of `Home` first. Nothing is installed anywhere else.
 
 ---
 
-## Next steps
-
-- **Run it properly** -> [Running the Server](RUNNING.md)
-- **Connect your phone** -> [Networking & Domains](NETWORK.md)
-- **Tune the config** -> [Configuration](CONFIGURATION.md)
+SajiloCloud is made by [Arun Neupane](https://arundada9000.vercel.app). [All documents](README.md)

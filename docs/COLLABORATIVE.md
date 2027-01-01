@@ -1,103 +1,27 @@
-# Collaborative Tools
+# Live tools
 
-Real-time, multi-user whiteboards and scratchpads - built into SajiloCloud.
+The sheet, the note, throwing and the lit windows use one WebSocket on port 4143. It's part of `server.py`.
 
-> Requires the **WebSocket server** to be running (`python websocket_server.py`),
-> or use `start_servers.bat` to launch both servers together.
+## The note
 
----
+Each change is a list of steps: a positive number keeps letters, a negative number removes them, and text inserts it. `[5, "rice ", -3]` keeps five letters, adds "rice " and removes three.
 
-## What you get
+The server holds a numbered history. When a change arrives based on an older number, the server adjusts it for everything that came after, applies it, and sends the adjusted change to everyone else. Browsers do the same with changes they haven't sent yet. When two people insert at the same place, the change the server got first goes first.
 
-| Tool | What it is |
-|------|------------|
-| **Canvas** | A shared drawing whiteboard. Everyone sees strokes as they happen, each user in their own color. |
-| **Scratchpad** | A shared markdown/text document. Everyone sees edits live, versioned. |
+`textops.py` and `web/js/textops.js` are the same algorithm. Tests compare 20,000 random pairs of edits.
 
-Both work across **any device on the same Wi-Fi** - a phone and a laptop can
-collaborate in real time.
+## The sheet
 
----
+The sheet is always 1600 by 1000 units, so it looks the same on a phone and a wide screen. Each stroke is sent when the finger lifts. Undo removes your own last stroke. Pointers are sent about twenty times a second and never stored.
 
-## Starting
+## Throwing
 
-```bash
-# Terminal 1 - collaboration server
-python websocket_server.py
+A throw goes to one open tab. If that person just left, the sender is told. Nothing is saved.
 
-# Terminal 2 - main server
-python server.py
-```
+## Limits
 
-On Windows, just double-click **`start_servers.bat`**.
-
-The WebSocket server listens on **`ws://<host>:4143`**.
+Messages larger than the server allows are refused, and so are tools, colours and sizes it doesn't know. Work is saved to `data/` a moment after each change, and when the server stops.
 
 ---
 
-## Using the Canvas
-
-1. Open the file manager -> open the **Collaborative** section (or navigate to the
- collaborative UI from the sidebar).
-2. **Create a new canvas** - a session ID like `canvas_1700000000000` is created.
-3. Share the session ID (or the page URL) with friends on the same network.
-4. Draw. Strokes appear on everyone's screen instantly.
- - Your strokes are tinted your assigned color.
- - A name is shown with each session so you know who drew what.
-5. **Clear** wipes the board for everyone.
-6. **Snapshot** saves a PNG of the board (stored in `Home/.collaborative/canvases/`).
-
-### Persistence
-
-- Strokes are saved as JSON: `Home/.collaborative/canvases/<id>.json`
-- A PNG snapshot is saved alongside when you export: `<id>.png`
-- Sessions persist across server restarts and appear in the session list.
-
----
-
-## Using the Scratchpad
-
-1. Open **Scratchpads** in the collaborative section.
-2. **Create a new scratchpad** - a session ID like `scratchpad_1700000000000`.
-3. Start typing. Edits sync live to everyone in the room.
-4. Content is saved as markdown: `Home/.collaborative/scratchpads/<id>.md`
- - Metadata (name, timestamps) in `<id>.meta.json`.
-
----
-
-## How real-time sync works (short version)
-
-```
-Device A --- ws://host:4143 ---> WebSocket Server --- broadcast ---> Device B
- drawing rooms[canvas_123]                       sees it live
-```
-
-- Each session = a **room**. Clients in the same room get every event.
-- The server keeps connected clients, user names, and colors in memory.
-- On join, a client receives the room's current state (existing strokes/content).
-- Changes are saved to disk so nothing is lost when the server restarts.
-
-Full protocol details: [API.md -> WebSocket API](API.md#websocket-api--wshost4143).
-
----
-
-## Tips
-
-- **Use names** - tell everyone to set a name so the color coding is meaningful.
-- **Save before you leave** - sessions auto-persist, but the UI also has a
- manual save (via `POST /api/collaborative/save`).
-- **Recycle vs. delete** - deleting a session removes its files from
- `Home/.collaborative/` permanently; use it carefully.
-- **Hidden folder** - `.collaborative/` is hidden from the normal file browser
- (it's in `hidden_folders`), so session files stay tidy.
-
----
-
-## Troubleshooting
-
-| Symptom | Fix |
-|---------|-----|
-| "Cannot connect" / no live updates | WebSocket server not running -> start `websocket_server.py` |
-| Works locally, not on phone | Same Wi-Fi? Firewall allows port `4143`? |
-| Port conflict on `4143` | Stop whatever uses it; the port is fixed in code for now |
-| Lost after restart | Sessions should persist; check `Home/.collaborative/` exists |
+SajiloCloud is made by [Arun Neupane](https://arundada9000.vercel.app). [All documents](README.md)
