@@ -15,7 +15,7 @@ WEB_DIR = os.path.join(BASE_DIR, "web")
 SITE_DIR = os.path.join(BASE_DIR, "site")
 CONFIG_FILE = os.environ.get("SAJILOCLOUD_CONFIG") or os.path.join(BASE_DIR, "config.json")
 DATA_DIR = os.environ.get("SAJILOCLOUD_DATA") or os.path.join(BASE_DIR, "data")
-VERSION = "2.0.0"
+VERSION = "2.1.0"
 
 PLACEHOLDER_KEYS = {"", "CHANGE_THIS_TO_A_SECRET_KEY"}
 

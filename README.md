@@ -10,7 +10,7 @@ Hang a file on it from your laptop and take it down on any phone in the house.<b
 It runs on your own computer, over your own Wi-Fi, with no account and no internet.
 
 [![CI](https://github.com/arundada9000/python-home-server/actions/workflows/ci.yml/badge.svg)](https://github.com/arundada9000/python-home-server/actions/workflows/ci.yml)
-![Version](https://img.shields.io/badge/version-2.0.0-2743d9)
+![Version](https://img.shields.io/badge/version-2.1.0-2743d9)
 ![Python](https://img.shields.io/badge/python-3.9%2B-0b8a6b)
 ![License](https://img.shields.io/badge/license-proprietary-b5523a)
 

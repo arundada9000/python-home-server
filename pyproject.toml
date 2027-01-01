@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sajilocloud"
-version = "2.0.0"
+version = "2.1.0"
 description = "A washing line between your devices: share files, notes and drawings over your own Wi-Fi, with no internet."
 readme = "README.md"
 requires-python = ">=3.9"

@@ -5,6 +5,7 @@ import { get, may, me, post } from '../api.js';
 import { buzz, feel, gust, sound } from '../feel.js';
 import { ask, menu, nothing, oops, segments, sheet, toast } from '../ui.js';
 import { on } from '../live.js';
+import { hangAll, soap, toBucket } from '../motion.js';
 import { pref, setPref } from '../prefs.js';
 import { edit } from './editor.js';
 import { fromDrop, upload } from './uploads.js';
@@ -83,6 +84,7 @@ function draw(keep) {
   drawn = 0; wire(grid); fill(holder, grid);
   const tail = h('div', { style: { height: '1px' } }); holder.append(tail);
   more(was ? Math.max(BATCH, S.lastDrawn || 0) : BATCH);
+  if (!keep) hangAll(grid);
   watcher = new IntersectionObserver(e => e[0].isIntersecting && more(), { rootMargin: '900px' }); watcher.observe(tail);
   if (was !== null) scrollTo(0, was);
   if (had) $$('.hang', grid).find(n => n.dataset.p === had)?.focus({ preventScroll: true });
@@ -231,9 +233,10 @@ async function remove(list) {
   if (!list.length || !may('delete')) return;
   try {
     const r = await post('/api/delete', { items: list.map(ref) }); feel('splash', 'clip');
-    const gone = new Set(list.map(pathOf)); $$('.hang', grid || root).forEach(el => gone.has(el.dataset.p) && el.classList.add('gone'));
+    const gone = new Set(list.map(pathOf)), leaving = $$('.hang', grid || root).filter(el => gone.has(el.dataset.p)), flying = toBucket(leaving);
+    if (!flying) leaving.forEach(el => el.classList.add('gone'));
     if (S.picked.size) selecting(false);
-    setTimeout(load, calm() ? 0 : 300);
+    setTimeout(load, calm() ? 0 : flying ? 420 : 300);
     toast(list.length === 1 ? `${list[0].name} is in the wash bucket` : `${list.length} things are in the wash bucket`, { action: 'Undo', run: async () => { try { await post('/api/restore', { names: r.binned.map(b => b.name) }); feel('clip', 'clip'); load(); } catch (e) { oops(e); } } });
   } catch (e) { oops(e); }
 }
@@ -242,7 +245,7 @@ async function erase(list) {
   if (!await ask({ title: `Erase ${list.length === 1 ? list[0].label : plural(list.length, 'thing')} for good?`, text: 'This can\'t be undone.', yes: 'Erase', danger: true })) return;
   try { for (const i of list) await post('/api/purge', { name: i.name }); feel('splash'); selecting(false); load(); } catch (e) { oops(e); }
 }
-async function emptyBin() { if (!S.items.length) return toast('The bucket is already empty'); if (!await ask({ title: 'Empty the wash bucket?', text: `${plural(S.items.length, 'thing')} will be erased for good. This can't be undone.`, yes: 'Empty it', danger: true })) return; try { await post('/api/purge', { all: true }); feel('splash'); load(); } catch (e) { oops(e); } }
+async function emptyBin() { if (!S.items.length) return toast('The bucket is already empty'); if (!await ask({ title: 'Empty the wash bucket?', text: `${plural(S.items.length, 'thing')} will be erased for good. This can't be undone.`, yes: 'Empty it', danger: true })) return; try { await post('/api/purge', { all: true }); feel('splash'); soap([innerWidth / 2, innerHeight * .55], 22); load(); } catch (e) { oops(e); } }
 function zip(list) {
   if (list.length === 1) { const it = list[0]; saveAs(it.is_dir ? `/api/zip?path=${encodeURIComponent(pathOf(it))}` : fileUrl(pathOf(it), true), it.is_dir ? `${it.name}.zip` : it.name); sound.pulley(); return; }
   toast('Packing a zip. It downloads when it\'s ready.');

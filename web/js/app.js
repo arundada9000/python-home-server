@@ -98,6 +98,13 @@ document.addEventListener('keydown', e => {
   const n = Number(e.key), run = { '/': find, '?': openHelp, d: night, u: may('upload') && (() => pick()), n: may('edit') && (e.shiftKey ? newFile : newFolder) }[k] || (n >= 1 && n <= 7 && (() => { location.hash = `#/${ROOMS[n - 1][0]}`; feel('clip'); }));
   if (run) { e.preventDefault(); run(); }
 });
+// A few letters in a row, typed outside a text field, may mean something.
+let typed = '';
+addEventListener('keydown', async e => {
+  if (e.key.length !== 1 || e.ctrlKey || e.metaKey || layerOpen() || e.target.closest?.('input,textarea')) { typed = ''; return; }
+  typed = (typed + e.key).slice(-5); if (typed.length < 5) return;
+  const word = typed, m = await import('./dusk.js'); if (m.knows(word)) { typed = ''; m.dusk(); }
+}, true);
 applyPrefs(); setInterval(applyPrefs, 60000); setInterval(() => !document.hidden && drawTank(), 60000);
 drawFace(); pageDrop(app); start();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});

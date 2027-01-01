@@ -28,7 +28,9 @@ main{flex:1;display:flex;flex-direction:column;width:100%;max-width:1560px;margi
 .hang.spare::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 16' preserveAspectRatio='none'%3E%3Cpath d='M0 3h100' fill='none' stroke='%23b0864a' stroke-width='3' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")}
 .hang.spare{pointer-events:none;content-visibility:visible}.hang.spare .peg{margin-top:-3px;opacity:.8}
 .hang>.peg{position:relative;z-index:2;margin-top:0;transition:transform .2s var(--spring)}
-.wash{position:relative;width:min(100%,128px);margin-top:-16px;transform-origin:50% 0;transform:rotate(calc(var(--lean) * var(--k,1)));transition:filter .2s}
+/* Each cloth is its own layer, so wind turns it without repainting it. */
+.hang .wash{will-change:transform}
+.wash{position:relative;width:min(100%,128px);margin-top:-16px;transform-origin:50% 0;transition:filter .2s}
 .hang:hover .wash{animation:flutter .9s var(--out)}@keyframes flutter{25%{transform:rotate(-5deg)}55%{transform:rotate(3.500deg)}80%{transform:rotate(-1.500deg)}}
 .hang.new .wash{animation:hangup .7s var(--spring) both}@keyframes hangup{from{transform:translateY(60px) rotate(14deg);opacity:0}}
 .hang.pressing .wash{transform:scale(.93);transition:transform .4s}.hang.gone{animation:fall .34s ease-in forwards}@keyframes fall{to{transform:translateY(90px) rotate(16deg);opacity:0}}

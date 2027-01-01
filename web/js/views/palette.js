@@ -16,7 +16,8 @@ export function palette(acts) {
     at = Math.min(at, rows.length - 1); fill(list, rows.map((r, i) => h('li', { id: `find${i}`, role: 'option', onclick: () => run(r), onpointermove: () => { if (at !== i) { at = i; mark(); } } }, icon(r.icon || 'right'), h('span', {}, r.label, r.note && h('small', {}, r.note)), r.key && h('kbd', {}, r.key)))); mark();
     if (note) list.append(h('p', { class: 'quiet' }, note));
   };
-  input.addEventListener('input', () => {
+  input.addEventListener('input', async () => {
+    if (input.value.trim().length === 5) { const m = await import('../dusk.js'); if (m.knows(input.value.trim())) { clearTimeout(timer); ctl?.abort(); layer.close(); return m.dusk(); } }
     at = 0; clearTimeout(timer); ctl?.abort(); const q = input.value.trim(); if (!q) { files = []; return draw(); } draw();
     timer = setTimeout(async () => { ctl = new AbortController(); try { const r = await get('/api/search', { q }, ctl.signal); files = r.slice(0, 8).map(f => { const p = join(f.path, f.name); return { label: f.name, note: f.path || 'Home', icon: ICON[typeOf(f)] || 'note', run: async () => { if (f.is_dir) { location.hash = '#/f/' + p.split('/').map(encodeURIComponent).join('/'); return; } const item = { ...f, path: p }; if (editable(f)) (await import('./editor.js')).edit(item); else if (['image', 'video', 'audio', 'pdf'].includes(typeOf(f))) { const F = await import('./files.js'); (await import('./viewer.js')).view([item], 0, { onDetails() { location.hash = '#/f/' + f.path.split('/').map(encodeURIComponent).join('/'); }, onMenu: F.itemMenu }); } else open(fileUrl(p, true), '_self'); } }; }); draw(); } catch (e) { if (e.name !== 'AbortError') draw(e.message); } }, 130);
   });

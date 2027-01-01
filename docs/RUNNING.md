@@ -11,7 +11,7 @@ Version 1 needed two programs. Now `server.py` does everything. `start_servers.b
 It prints something like this:
 
 ```text
-SajiloCloud 2.0.0 is on the line.
+SajiloCloud 2.1.0 is on the line.
   This computer:  http://localhost:4142
   Same Wi-Fi:     http://192.168.1.67:4142
 ```

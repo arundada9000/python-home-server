@@ -3,6 +3,7 @@ import { btn, fill, h, icon, iconBtn, uid } from '../dom.js';
 import { scenes } from '../art.js';
 import { get, may, post } from '../api.js';
 import { on } from '../live.js';
+import { soap } from '../motion.js';
 import { buzz, feel, sound } from '../feel.js';
 import { ask, menu, nothing, oops, segments, sheet, toast } from '../ui.js';
 
@@ -44,7 +45,7 @@ export function chores(el) {
   const put = async () => { const text = input.value.trim(); if (!text) { input.focus(); return; } const id = uid(); fresh = id; input.value = ''; feel('clip', 'clip'); show = 'todo'; if (!await change({ op: 'add', id, text })) input.value = text; input.focus(); };
   input.addEventListener('keydown', e => e.key === 'Enter' && put());
   const row = r => {
-    const can = may('edit'), flip = () => { if (!can) return; feel(r.done ? 'unclip' : 'landed', 'clip'); change({ op: 'edit', id: r.id, done: !r.done }); }, drop = async () => { if (await change({ op: 'remove', id: r.id })) { feel('splash'); toast('Chore removed', { action: 'Undo', run: () => change({ op: 'add', id: r.id, text: r.text, due: r.due, who: r.who, done: r.done }) }); } };
+    const can = may('edit'), flip = () => { if (!can) return; if (!r.done) soap(li.querySelector('.pegbox'), 8); feel(r.done ? 'unclip' : 'landed', 'clip'); change({ op: 'edit', id: r.id, done: !r.done }); }, drop = async () => { if (await change({ op: 'remove', id: r.id })) { feel('splash'); toast('Chore removed', { action: 'Undo', run: () => change({ op: 'add', id: r.id, text: r.text, due: r.due, who: r.who, done: r.done }) }); } };
     const late = r.due && !r.done && r.due < Date.now() / 1000;
     const li = h('li', { class: `chore ${r.done ? 'done' : ''} ${fresh === r.id ? 'fresh' : ''}` }, h('button', { type: 'button', class: 'pegbox', role: 'checkbox', 'aria-checked': String(r.done), 'aria-label': r.text, disabled: !can, onclick: flip }, h('i', {}, icon('check', 18))),
       h('div', { class: 'text' }, h('span', {}, r.text), h('small', {}, r.done ? `Done by ${r.done_by || 'someone'}` : `From ${r.by}`, r.due && !r.done && h('span', { class: late ? 'late' : '' }, ` · ${late ? 'Was due' : 'Rings'} ${when(r.due)}`))),

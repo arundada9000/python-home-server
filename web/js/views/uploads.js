@@ -3,6 +3,7 @@ import { h, icon, iconBtn, size, plural, wait, $ } from '../dom.js';
 import { me } from '../api.js';
 import { feel, gust } from '../feel.js';
 import { oops } from '../ui.js';
+import { soap } from '../motion.js';
 
 const PIECE = 4 * 1024 * 1024;
 const jobs = []; let running = 0, box, lock;
@@ -80,7 +81,7 @@ function head() {
   if (!box) return;
   const left = jobs.filter(j => j.state === 'going' || j.state === 'waiting').length, bad = jobs.filter(j => j.state === 'failed').length;
   $('b', box).textContent = left ? `Hauling up ${plural(left, 'file')}` : bad ? `${plural(bad, 'file')} didn't make it` : 'All on the line';
-  if (!left && !bad && !box.dataset.bye) { box.dataset.bye = 1; const b = box; setTimeout(() => { if (b === box && !uploading()) { b.remove(); box = null; jobs.length = 0; } else delete b.dataset.bye; }, 3500); }
+  if (!left && !bad && !box.dataset.bye) { box.dataset.bye = 1; soap($('b', box), 10); const b = box; setTimeout(() => { if (b === box && !uploading()) { b.remove(); box = null; jobs.length = 0; } else delete b.dataset.bye; }, 3500); }
 }
 // Turn a drop into a flat list, keeping folder names.
 export async function fromDrop(data) {

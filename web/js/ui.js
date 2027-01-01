@@ -91,7 +91,7 @@ export function menu(at, items, { title, preview } = {}) {
   let me;
   const row = it => it === '-' ? h('hr') : h('button', { type: 'button', role: 'menuitem', class: it.danger ? 'danger' : '', 'aria-checked': it.on === undefined ? null : String(it.on), onclick: () => { me.close(); buzz(); it.run(); } },
     h('span', {}, it.label), it.key && !touchy() && h('kbd', {}, it.key), it.on ? icon('check', 18) : it.icon && icon(it.icon, 19));
-  const list = h('div', { class: 'menu-list', role: 'menu' }, items.map(row));
+  const list = h('div', { class: 'menu-list', role: 'menu' }, items.map(row)); [...list.children].forEach((b, i) => b.style.setProperty('--n', Math.min(i, 12)));
   const box = h('div', { class: phone ? 'action-sheet' : 'menu' }, phone && (preview || title) && h('div', { class: 'menu-title' }, preview, title && h('strong', {}, title)), list,
     phone && h('button', { type: 'button', class: 'cancel', onclick: () => me.close() }, 'Cancel'));
   me = openLayer(phone ? 'is-actions' : 'is-menu', box, { label: title || 'Actions' });
@@ -137,7 +137,10 @@ export function toggle(label, on, change, note) {
 }
 export function segments(label, options, value, change) {
   const box = h('div', { class: 'segments', role: 'radiogroup', 'aria-label': label });
-  const draw = () => box.replaceChildren(...options.map(([v, text]) => h('button', { type: 'button', role: 'radio', 'aria-checked': String(v === value), tabIndex: v === value ? 0 : -1, onclick: () => { value = v; draw(); buzz(); change(v); } }, text)));
+  // The chosen one sits on a slip that slides along.
+  const slip = h('i', { class: 'slip', 'aria-hidden': 'true' }), place = () => { const b = $('[aria-checked=true]', box); if (!b?.offsetWidth) return; box.style.setProperty('--x', `${b.offsetLeft}px`); box.style.setProperty('--w', `${b.offsetWidth}px`); requestAnimationFrame(() => box.classList.add('ready')); };
+  new ResizeObserver(place).observe(box);
+  const draw = () => { box.replaceChildren(slip, ...options.map(([v, text]) => h('button', { type: 'button', role: 'radio', 'aria-checked': String(v === value), tabIndex: v === value ? 0 : -1, onclick: () => { value = v; draw(); buzz(); change(v); } }, text))); place(); };
   box.addEventListener('keydown', e => {
     const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return;
     e.preventDefault(); const i = options.findIndex(o => o[0] === value); value = options.at((i + d) % options.length)[0]; draw(); change(value); $('[aria-checked=true]', box).focus();

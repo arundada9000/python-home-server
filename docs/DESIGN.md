@@ -35,7 +35,15 @@ Every picture has to carry information. If it doesn't tell you something, it goe
 
 ## Motion and sound
 
-Things swing from the peg, so they turn around their top edge. New cloths hang up, deleted ones fall. Scrolling makes wind. Sounds are made in the browser, with no audio files. Settings turns off each kind, and a device that asks for reduced motion gets a still line.
+Things swing from the peg, so they turn around their top edge. New cloths hang up, deleted ones fly to the wash bucket, or fall if it is out of sight. Scrolling makes wind. Sounds are made in the browser, with no audio files. Settings turns off each kind, and a device that asks for reduced motion gets a still line.
+
+Shared motion lives in `web/css/motion.css`, and the moments that need timing in `web/js/motion.js`. To keep it light:
+
+- Move things with `transform` and `opacity` only, and give what moves while scrolling its own layer.
+- Don't drive motion through a CSS variable on a large parent. It restyles everything inside on each frame.
+- Small living details, such as blinks and pecks, play in short bursts. Don't loop something that mostly stands still.
+- Drawings rest while they're off screen (`.asleep`).
+- Anything that loops or follows the scroll needs a line in the reduced motion block at the end of `motion.css`.
 
 ## Dialogs
 

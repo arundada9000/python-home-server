@@ -32,9 +32,9 @@ export function art(markup) {
 }
 export function icon(name, size = 20) {
   const s = document.createElementNS(SVG, 'svg');
-  for (const [k, v] of Object.entries({ viewBox: '0 0 24 24', width: size, height: size, class: 'icon', 'aria-hidden': 'true' })) s.setAttribute(k, v);
+  for (const [k, v] of Object.entries({ viewBox: '0 0 24 24', width: size, height: size, class: 'icon', 'data-icon': name, 'aria-hidden': 'true' })) s.setAttribute(k, v);
   const p = document.createElementNS(SVG, 'path');
-  p.setAttribute('d', ICONS[name] || ICONS.info);
+  p.setAttribute('d', ICONS[name] || ICONS.info); p.setAttribute('pathLength', '1');
   if (name === 'more') p.setAttribute('stroke-width', '3');
   s.append(p);
   return s;

@@ -6,10 +6,28 @@ import { rope } from './rope.js';
 import { applyPrefs } from './prefs.js';
 applyPrefs();
 
+
 // Inside the app these pages live under /site/, so there are files to go back to. Return to the folder or room you left.
 if (location.pathname.startsWith('/site/')) {
   let was = ''; try { was = sessionStorage.getItem('sajilo.back') || ''; } catch { /* private mode */ }
   $('.bar').append(h('a', { class: 'btn main to-files', href: '/' + (was.startsWith('#/') ? was : '') }, peg(), 'Open my files'));
+}
+// How far down the page you are: a cloth hauled along the rope at the top.
+const bar = $('.bar'), reader = h('div', { class: 'reader', 'aria-hidden': 'true' }, h('div', { class: 'trolley' }, h('i')));
+bar.append(reader);
+if (!CSS.supports('animation-timeline', 'scroll()')) addEventListener('scroll', () => { reader.firstChild.style.transform = `translateX(${scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight) * 100}%)`; }, { passive: true });
+
+// Things below the fold wait off the line and arrive in their own way. Nothing is hidden if this script never runs.
+const ARRIVE = { hang: '.pic,.answer,.works li', unroll: '.daynight', shutter: '.maker>div:first-child', peg: '.setup li,.years dt', cloth: '.posts li', row: '.plain tbody tr,.faq details,.years dd,.reach>*,.toc li', rise: 'section .lead,.maker p,.maker .row,.pair>div:not(.pic)>p,.body>p,.body>ul>li,.body>ol>li,.body>pre,.body>blockquote,.next,.hint' };
+if (!calm()) {
+  const words = el => { if (el.children.length) return; const parts = el.textContent.split(/(\s+)/); el.replaceChildren(...parts.map((w, i) => /^\s*$/.test(w) ? w : h('span', { class: 'word', style: { '--w': i / 2 } }, w))); };
+  let batch = 0, last = 0;
+  const seen = new IntersectionObserver(all => { for (const { target: el, isIntersecting } of all) if (isIntersecting) { const now = performance.now(); batch = now - last < 90 ? Math.min(batch + 1, 9) : 0; last = now; el.style.setProperty('--d', `${batch * 65}ms`); el.classList.replace('waiting-in', 'arrived'); seen.unobserve(el); } }, { rootMargin: '0px 0px -7% 0px' });
+  const wait = (el, how) => { if (el.getBoundingClientRect().top < innerHeight * .96) return; el.classList.add('waiting-in', `by-${how}`); seen.observe(el); };
+  $$('main h2').forEach(el => { if (el.getBoundingClientRect().top >= innerHeight * .96) words(el); wait(el, 'words'); });
+  for (const how in ARRIVE) $$(ARRIVE[how]).forEach(el => wait(el, how));
+  // Jumping to a heading or printing must never land on something still waiting.
+  const all = () => $$('.waiting-in').forEach(el => el.classList.remove('waiting-in')); addEventListener('beforeprint', all); if (location.hash) addEventListener('load', all); addEventListener('hashchange', all);
 }
 const end = $('#street'); if (end) end.append(street(7));
 $$('[data-pegs]').forEach(x => x.prepend(peg(), peg()));

@@ -96,7 +96,7 @@ def person(url):
 
 def app_schema(url):
     return {"@type": "SoftwareApplication", "@id": f"{url}#app", "name": "SajiloCloud", "url": url, "applicationCategory": "UtilitiesApplication",
-            "operatingSystem": "Windows, Linux, macOS", "softwareVersion": "2.0.0", "softwareRequirements": "Python 3.9 or newer",
+            "operatingSystem": "Windows, Linux, macOS", "softwareVersion": "2.1.0", "softwareRequirements": "Python 3.9 or newer",
             "description": "A file manager and shared space for one Wi-Fi network, with no cloud and no accounts.",
             "screenshot": f"{url}img/app-day.webp", "license": f"{REPO}/blob/main/LICENSE", "author": {"@id": f"{url}developer/#arun"},
             "featureList": ["Resumable uploads", "Shared note with simultaneous editing", "Shared drawing", "Chores with reminders", "Send files to one device", "Works without internet"]}
@@ -133,7 +133,7 @@ def page(url, path, title, desc, body, *, schema=(), kind="website", current="",
 <link rel="icon" href="{up}img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{up}img/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="SajiloCloud blog" href="{up}feed.xml">
 <link rel="preload" href="{up}fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{up}css/line.css"><link rel="stylesheet" href="{up}css/site.css">
+<link rel="stylesheet" href="{up}css/line.css"><link rel="stylesheet" href="{up}css/motion.css"><link rel="stylesheet" href="{up}css/site.css">
 <script src="{up}js/boot.js"></script><script type="module" src="{up}js/site.js"></script>
 <script type="application/ld+json">{data}</script>{extra}
 </head>
@@ -179,7 +179,7 @@ def landing(url, posts):
 <p class="hint ground" style="background:none">Pull the line sideways. That is more or less the whole product.</p></section>
 <section class="ground"><div class="wrap"><h2>It follows the sun</h2><p class="lead" style="margin-top:.8rem">The roof is bright in the morning and dark after six. Slide the peg to see both. One window in the town lights up for each person who's here.</p>
 <div class="daynight"><img src="img/app-day.webp" width="1366" height="820" alt="SajiloCloud by day: folders drawn as woven bags and files as cloths, pegged to ropes above a town"><img class="night" src="img/app-night.webp" width="1366" height="820" alt="The same page at night"><i></i><button type="button" role="slider" aria-label="Compare day and night" aria-valuemin="4" aria-valuemax="96" aria-valuenow="58"></button></div>
-<div class="trio">
+<div class="trio"><svg class="wander" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0C96 30 92 62 50 84S4 128 30 156 98 196 78 230 40 262 50 300" fill="none" stroke="var(--rope)" stroke-width="5" vector-effect="non-scaling-stroke"/></svg>
 <div class="pair"><div><h3>Throw it to one person</h3><p>Some things aren't for everybody. Pick a file or type a message, choose a window, and it lands on that person's screen. They decide whether to open it.</p></div><div class="pic" data-pegs><img src="img/throw.webp" width="1366" height="820" loading="lazy" alt="Choosing which neighbour to throw a file to"></div></div>
 <div class="pair"><div><h3>Draw on the same sheet</h3><p>A bedsheet everyone can draw on at once, with each person's peg moving as they draw. The shared note works the same way, and keeps both people's words when they type together.</p></div><div class="pic" data-pegs><img src="img/board.webp" width="1366" height="820" loading="lazy" alt="Two people drawing on the shared sheet"></div></div>
 <div class="pair"><div><h3>Made for a thumb</h3><p>Press and hold for actions. Swipe to delete. Pull down to refresh. Uploads carry on by themselves after the Wi-Fi drops, and anything you delete waits in a bucket until you want it back.</p></div><div class="pic phone" data-pegs><img src="img/phone.webp" width="390" height="844" loading="lazy" alt="SajiloCloud on a phone"></div></div>
@@ -204,7 +204,8 @@ pip install -r requirements.txt</code></pre></li><li>Start it, then scan the QR 
 def developer(url):
     import random
     rnd = random.Random(7)
-    stars = "".join(f'<circle class="star" cx="{rnd.uniform(0, 1440):.0f}" cy="{rnd.uniform(0, 520):.0f}" r="{rnd.choice([1, 1.3, 1.8])}"/>' for _ in range(70))
+    stars = lambda: "".join(f'<circle class="star" cx="{rnd.uniform(0, 1440):.0f}" cy="{rnd.uniform(0, 520):.0f}" r="{rnd.choice([1, 1.3, 1.8])}"/>' for _ in range(24))
+    nights = [f'<svg class="stars s{k}" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMin slice" aria-hidden="true">{stars()}</svg>' for k in range(3)]
     works = [
         ("Grooma", "Booking and shop software for barbers in Nepal, in English and Nepali. Co-founded with Bibek Bhusal.", "https://groomabooking.online", "Visit Grooma"),
         ("YourSarathi", "Exam preparation with a separate app for each exam. The driving licence one is live.", "https://yoursarathi.app", "Visit YourSarathi"),
@@ -217,9 +218,9 @@ def developer(url):
     links = "".join(f'<a class="btn" href="{u}" rel="me noopener">{n}</a>' for n, u in SOCIAL.items())
     room = """<svg class="room" viewBox="0 0 430 500" role="img" aria-label="Arun at his desk by a lit window on a roof at night"><path d="M20 110h390v390H20z" fill="#4a3566"/><path d="M6 96h418v22H6z" fill="#5b4379"/><path d="M300 96V40q0-10 10-10h58q10 0 10 10v56z" fill="#0a0f22"/><path d="M300 52h78M300 74h78" stroke="#39456f" stroke-width="3"/>
 <path d="M90 170h250v210H90z" fill="#171c40"/><g class="lamp"><path d="M90 170h250v210H90z" fill="#ffcf6b"/><path d="M262 170v34" stroke="#7d5b2b" stroke-width="3"/><path d="M240 222q22-34 44 0z" fill="#d8336d"/><path d="M240 222l-46 158h136l-46-158z" fill="#fff" opacity=".25"/></g>
-<path d="M140 380q0-74 62-74t62 74z" fill="#2743d9"/><circle cx="202" cy="268" r="40" fill="#b57a52"/><path d="M160 268q-6-52 42-52t44 48q-14-20-42-22-26 2-44 26z" fill="#1b1420"/><path d="M183 272h20v14h-20zM209 272h20v14h-20zM203 277h6" fill="none" stroke="#1b1420" stroke-width="3"/><path d="M194 298q10 7 20 0" fill="none" stroke="#1b1420" stroke-width="3" stroke-linecap="round"/>
-<path d="M150 340h104l10 44H140z" fill="#c9d6e5"/><path d="M190 362h26" stroke="#8ea1bd" stroke-width="4" stroke-linecap="round"/><path d="M288 352h26v30h-26zM314 358q14 0 14 10t-14 8" fill="#fff" stroke="#c9d6e5" stroke-width="3"/><path d="M78 376h274v16H78z" fill="#8a4a3a"/><path d="M90 170h250v210H90zM215 170v34" fill="none" stroke="#ab4a34" stroke-width="12"/><path d="M50 430h60v70H50zM320 430h60v70h-60z" fill="#241b3d"/></svg>"""
-    body = f"""<section class="roofside"><svg viewBox="0 0 1440 560" preserveAspectRatio="xMidYMin slice" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true">{stars}<circle cx="1180" cy="96" r="38" fill="#fff3d1"/><circle cx="1164" cy="88" r="34" fill="#141a42"/></svg>
+<g class="coder"><path d="M140 380q0-74 62-74t62 74z" fill="#2743d9"/><g class="head"><circle cx="202" cy="268" r="40" fill="#b57a52"/><path d="M160 268q-6-52 42-52t44 48q-14-20-42-22-26 2-44 26z" fill="#1b1420"/><path class="eyes" d="M193 279h.1M219 279h.1" stroke="#1b1420" stroke-width="4" stroke-linecap="round"/><path d="M183 272h20v14h-20zM209 272h20v14h-20zM203 277h6" fill="none" stroke="#1b1420" stroke-width="3"/><path d="M194 298q10 7 20 0" fill="none" stroke="#1b1420" stroke-width="3" stroke-linecap="round"/>
+</g></g><g fill="#b57a52"><ellipse class="tap" cx="166" cy="342" rx="11" ry="7"/><ellipse class="tap t2" cx="238" cy="342" rx="11" ry="7"/></g><path d="M150 340h104l10 44H140z" fill="#c9d6e5"/><path d="M190 362h26" stroke="#8ea1bd" stroke-width="4" stroke-linecap="round"/><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"><path class="steam" d="M296 344q-6-8 0-15t0-15"/><path class="steam s2" d="M307 344q6-8 0-15t0-15"/></g><path d="M288 352h26v30h-26zM314 358q14 0 14 10t-14 8" fill="#fff" stroke="#c9d6e5" stroke-width="3"/><path d="M78 376h274v16H78z" fill="#8a4a3a"/><path d="M90 170h250v210H90zM215 170v34" fill="none" stroke="#ab4a34" stroke-width="12"/><path d="M50 430h60v70H50zM320 430h60v70h-60z" fill="#241b3d"/></svg>"""
+    body = f"""<section class="roofside">{"".join(nights)}<svg class="wish" viewBox="0 0 90 34" width="90" height="34" aria-hidden="true"><path d="M90 0L0 34" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><svg class="bigmoon" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><circle cx="1180" cy="96" r="38" fill="#fff3d1"/><circle cx="1164" cy="88" r="34" fill="#141a42"/></svg>
 <div class="wrap"><div class="words">{crumbs("../", "Developer")}<h1>Arun Neupane</h1><p class="lead">Frontend developer and UI/UX designer. From Butwal, now in Kirtipur, Kathmandu. He likes to code till he doesn't like to code. It never happens.</p><p style="margin-bottom:1.6rem">It's <span class="clock">late</span> in Nepal. <span id="awake"></span></p><div class="row"><a class="btn main" href="{PORTFOLIO}" rel="me noopener">See his portfolio</a><a class="btn" href="mailto:{MAIL}">Write to him</a></div></div>{room}</div></section>
 <section style="padding-bottom:20px"><div class="wrap"><h2>On his line</h2><p class="lead" style="margin:.8rem 0 1.6rem">Other things he has hung up. Drag the line along.</p></div><div class="works" tabindex="0" role="region" aria-label="Projects"><ul>{cloths}</ul></div></section>
 <section><div class="wrap"><div class="body" style="margin:0;max-width:66ch"><h2 style="margin:0">How he got up here</h2><p>In 2023 he opened his first HTML course. By 2025 he was working on a case management system for a police office in Butwal and a platform for a national NGO. Nobody handed him that path. He built it commit by commit, usually well past midnight.</p><p>He works mostly in React, Next.js and TypeScript. SajiloCloud uses none of them. It's Python and plain JavaScript, with no build step, because something you run at home should still open in ten years.</p><p>The projects he's proudest of solve local problems: disaster reports that get through without signal, room hunting on a real map, and a rope between your laptop and your mother's phone.</p></div>
@@ -247,6 +248,7 @@ def build(url):
     (OUT / "js").mkdir()
     shutil.copytree(WEB / "fonts", OUT / "fonts")
     shutil.copy(WEB / "css/line.css", OUT / "css")
+    shutil.copy(WEB / "css/motion.css", OUT / "css")
     shutil.copy(SRC / "site.css", OUT / "css")
     shutil.copy(SRC / "site.js", OUT / "js")
     for name in ("boot", "dom", "icons", "art", "feel", "rope", "prefs"):

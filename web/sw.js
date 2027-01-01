@@ -1,6 +1,6 @@
 // Keeps the app itself ready for when the server is away. Your files are never stored here.
-const CACHE = 'sajilo-2.0.0';
-const SHELL = ['/', '/offline.html', '/css/line.css', '/css/app.css', '/fonts/anek-latin.woff2', '/fonts/anek-dev-mini.woff2', '/icons/icon.svg', '/icons/icon-192.png', '/js/boot.js', '/js/lost.js', ...['app', 'api', 'art', 'dom', 'feel', 'icons', 'install', 'kit', 'live', 'prefs', 'pulley', 'rope', 'textops', 'ui'].map(f => `/js/${f}.js`), ...['board', 'chores', 'commands', 'editor', 'files', 'help', 'links', 'note', 'palette', 'roof', 'settings', 'throw', 'tour', 'uploads', 'viewer'].map(f => `/js/views/${f}.js`)];
+const CACHE = 'sajilo-2.1.0';
+const SHELL = ['/', '/offline.html', '/css/line.css', '/css/app.css', '/css/motion.css', '/fonts/anek-latin.woff2', '/fonts/anek-dev-mini.woff2', '/icons/icon.svg', '/icons/icon-192.png', '/js/boot.js', '/js/lost.js', ...['app', 'api', 'art', 'dom', 'dusk', 'feel', 'icons', 'install', 'kit', 'live', 'motion', 'prefs', 'pulley', 'rope', 'textops', 'ui'].map(f => `/js/${f}.js`), ...['board', 'chores', 'commands', 'editor', 'files', 'help', 'links', 'note', 'palette', 'roof', 'settings', 'throw', 'tour', 'uploads', 'viewer'].map(f => `/js/views/${f}.js`)];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

@@ -2,6 +2,20 @@
 
 What changed in SajiloCloud. The newest version is first. Version numbers follow [Semantic Versioning](https://semver.org).
 
+## [2.1.0] - 2027-01-01
+
+### Added
+
+- Movement everywhere. Cloths hang up one by one, deleted ones fly to the wash bucket, thrown ones cross the screen, and night spreads out from the sky.
+- The drawings act out what's happening: birds leave when you come close, the bucket sloshes, the kite flies, and the cat answers.
+- On the website, ropes draw themselves as you scroll and pages slide along the line.
+- Guides for beginners, and one on what guests and the admin can each do.
+- A way home from every page of the website.
+
+### Changed
+
+- Scrolling a folder takes far less graphics work, because each cloth now moves on its own layer.
+
 ## [2.0.0] - 2027-01-01
 
 The whole app was rebuilt around one idea: a local network is a washing line between houses.
