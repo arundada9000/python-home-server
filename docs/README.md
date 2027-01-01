@@ -2,6 +2,9 @@
 
 | If you want to | Read |
 |---|---|
+| Start from zero, with every click explained | [Your first home server](../tools/site/posts/start-here.md), [The words](../tools/site/posts/words-explained.md) |
+| Know what guests and the admin can do | [Admin and guests](../tools/site/posts/admin-and-guests.md), [Ready-made settings](../tools/site/posts/settings-for-home-class-office.md) |
+| Do everyday jobs step by step | [Ten everyday jobs](../tools/site/posts/everyday-jobs.md) |
 | Get it running in five minutes | [Quickstart](QUICKSTART.md) |
 | Install it step by step | [Installation](INSTALLATION.md) |
 | Start, stop and auto-start it | [Running](RUNNING.md), [Control panel](CONTROL-PANEL.md) |

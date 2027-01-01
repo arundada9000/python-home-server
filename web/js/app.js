@@ -75,6 +75,8 @@ const old = new URLSearchParams(location.search);
 if (old.has('path')) history.replaceState(null, '', `/#/f/${old.get('path').split('/').map(encodeURIComponent).join('/')}`); else if (location.search) history.replaceState(null, '', `/${location.hash}`);
 
 addEventListener('hashchange', route);
+// The guide and blog are separate pages. This is where their "Open my files" button returns to.
+addEventListener('pagehide', () => { try { sessionStorage.setItem('sajilo.back', location.hash); } catch { /* private mode */ } });
 addEventListener('redraw', route);
 addEventListener('named', drawFace);
 addEventListener('line', e => { const was = app.classList.contains('is-down'); app.classList.toggle('is-down', !e.detail); if (was && e.detail) { feel('clip'); connect(); } });

@@ -7,5 +7,5 @@ const table = rows => h('dl', { class: 'keys' }, rows.flatMap(([a, ...k]) => [h(
 const words = rows => h('dl', { class: 'keys' }, rows.flatMap(([a, b]) => [h('dt', {}, a), h('dd', {}, b)]));
 export function help(tab = touchy() ? 'hands' : 'keys') {
   const body = h('div', { class: 'part' }), draw = t => body.replaceChildren(t === 'keys' ? table(KEYS) : t === 'hands' ? words(HANDS) : words(MOUSE)); draw(tab);
-  const s = sheet({ title: 'How to do things', tall: true, body: [segments('Kind', [['keys', 'Keyboard'], ['mouse', 'Mouse'], ['hands', 'Touch']], tab, draw), body], actions: [h('a', { class: 'btn', href: '/site/help/' }, 'Full guide'), btn('Show the tour', 'play', () => { s.close(); import('./tour.js').then(t => t.tour()); }, 'main')] });
+  const s = sheet({ title: 'How to do things', tall: true, body: [segments('Kind', [['keys', 'Keyboard'], ['mouse', 'Mouse'], ['hands', 'Touch']], tab, draw), body], actions: [h('a', { class: 'btn', href: '/site/blog/everyday-jobs/' }, 'Step by step'), h('a', { class: 'btn', href: '/site/help/' }, 'Full guide'), btn('Show the tour', 'play', () => { s.close(); import('./tour.js').then(t => t.tour()); }, 'main')] });
 }

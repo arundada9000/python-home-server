@@ -6,6 +6,11 @@ import { rope } from './rope.js';
 import { applyPrefs } from './prefs.js';
 applyPrefs();
 
+// Inside the app these pages live under /site/, so there are files to go back to. Return to the folder or room you left.
+if (location.pathname.startsWith('/site/')) {
+  let was = ''; try { was = sessionStorage.getItem('sajilo.back') || ''; } catch { /* private mode */ }
+  $('.bar').append(h('a', { class: 'btn main to-files', href: '/' + (was.startsWith('#/') ? was : '') }, peg(), 'Open my files'));
+}
 const end = $('#street'); if (end) end.append(street(7));
 $$('[data-pegs]').forEach(x => x.prepend(peg(), peg()));
 $$('[data-cloth]').forEach(x => { const t = x.dataset.cloth; x.className = `wash t-${t}`; x.innerHTML = t === 'folder' ? jhola : cloth(t); });

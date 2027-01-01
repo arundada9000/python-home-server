@@ -24,7 +24,7 @@ SOCIAL = {"GitHub": "https://github.com/arundada9000", "LinkedIn": "https://www.
           "X": "https://x.com/arundada9000", "Instagram": "https://www.instagram.com/arundada9000",
           "YouTube": "https://www.youtube.com/@arundada9000", "Facebook": "https://www.facebook.com/arundada9000",
           "TikTok": "https://www.tiktok.com/@arundada9000"}
-NAV = [("help", "Guide"), ("blog", "Blog"), ("developer", "Developer")]
+NAV = [("", "Home"), ("help", "Guide"), ("blog", "Blog"), ("developer", "Developer")]
 e = html.escape
 
 FAQ = [
@@ -102,6 +102,11 @@ def app_schema(url):
             "featureList": ["Resumable uploads", "Shared note with simultaneous editing", "Shared drawing", "Chores with reminders", "Send files to one device", "Works without internet"]}
 
 
+def crumbs(up, here, blog=False):
+    """The way back, above the title."""
+    return f'<nav class="crumbs" aria-label="Where you are"><a href="{up}">Home</a>{blog and '<a href="' + up + 'blog/">Blog</a>' or ""}<span aria-current="page">{e(here)}</span></nav>'
+
+
 def page(url, path, title, desc, body, *, schema=(), kind="website", current="", image="og.png", extra="", dark=False):
     up = "../" * path.count("/")
     here = url + path
@@ -110,7 +115,7 @@ def page(url, path, title, desc, body, *, schema=(), kind="website", current="",
         crumbs = [("SajiloCloud", url)] + ([("Blog", url + "blog/")] if path.startswith("blog/") and path != "blog/" else []) + [(title.split(" | ")[0], here)]
         graph.append({"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": n + 1, "name": a, "item": b} for n, (a, b) in enumerate(crumbs)]})
     data = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")
-    nav = "".join(f'<a href="{up}{s}/"{" aria-current=page" if s == current else ""}>{n}</a>' for s, n in NAV)
+    nav = "".join(f'<a href="{up + s + "/" if s else up or "./"}"{" aria-current=page" if s == current else ""}>{n}</a>' for s, n in NAV)
     return f"""<!doctype html>
 <html lang="en" data-sky="day">
 <head>
@@ -152,7 +157,7 @@ def read_posts():
         meta = dict(line.split(": ", 1) for line in head.splitlines())
         posts.append({**meta, "slug": f.stem, "body": body, "minutes": max(1, round(len(body.split()) / 220))})
     first = ["nine-things-people-miss", "share-files-over-wifi-without-internet", "phone-cant-open-the-server", "why-a-washing-line", "two-people-one-note"]
-    return sorted(posts, key=lambda p: (first.index(p["slug"]) if p["slug"] in first else 99, p["slug"]))
+    return sorted(posts, key=lambda p: (int(p.get("start", 99)), first.index(p["slug"]) if p["slug"] in first else 99, p["slug"]))
 
 
 def post_rows(posts, up, level):
@@ -215,7 +220,7 @@ def developer(url):
 <path d="M140 380q0-74 62-74t62 74z" fill="#2743d9"/><circle cx="202" cy="268" r="40" fill="#b57a52"/><path d="M160 268q-6-52 42-52t44 48q-14-20-42-22-26 2-44 26z" fill="#1b1420"/><path d="M183 272h20v14h-20zM209 272h20v14h-20zM203 277h6" fill="none" stroke="#1b1420" stroke-width="3"/><path d="M194 298q10 7 20 0" fill="none" stroke="#1b1420" stroke-width="3" stroke-linecap="round"/>
 <path d="M150 340h104l10 44H140z" fill="#c9d6e5"/><path d="M190 362h26" stroke="#8ea1bd" stroke-width="4" stroke-linecap="round"/><path d="M288 352h26v30h-26zM314 358q14 0 14 10t-14 8" fill="#fff" stroke="#c9d6e5" stroke-width="3"/><path d="M78 376h274v16H78z" fill="#8a4a3a"/><path d="M90 170h250v210H90zM215 170v34" fill="none" stroke="#ab4a34" stroke-width="12"/><path d="M50 430h60v70H50zM320 430h60v70h-60z" fill="#241b3d"/></svg>"""
     body = f"""<section class="roofside"><svg viewBox="0 0 1440 560" preserveAspectRatio="xMidYMin slice" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true">{stars}<circle cx="1180" cy="96" r="38" fill="#fff3d1"/><circle cx="1164" cy="88" r="34" fill="#141a42"/></svg>
-<div class="wrap"><div class="words"><h1>Arun Neupane</h1><p class="lead">Frontend developer and UI/UX designer. From Butwal, now in Kirtipur, Kathmandu. He likes to code till he doesn't like to code. It never happens.</p><p style="margin-bottom:1.6rem">It's <span class="clock">late</span> in Nepal. <span id="awake"></span></p><div class="row"><a class="btn main" href="{PORTFOLIO}" rel="me noopener">See his portfolio</a><a class="btn" href="mailto:{MAIL}">Write to him</a></div></div>{room}</div></section>
+<div class="wrap"><div class="words">{crumbs("../", "Developer")}<h1>Arun Neupane</h1><p class="lead">Frontend developer and UI/UX designer. From Butwal, now in Kirtipur, Kathmandu. He likes to code till he doesn't like to code. It never happens.</p><p style="margin-bottom:1.6rem">It's <span class="clock">late</span> in Nepal. <span id="awake"></span></p><div class="row"><a class="btn main" href="{PORTFOLIO}" rel="me noopener">See his portfolio</a><a class="btn" href="mailto:{MAIL}">Write to him</a></div></div>{room}</div></section>
 <section style="padding-bottom:20px"><div class="wrap"><h2>On his line</h2><p class="lead" style="margin:.8rem 0 1.6rem">Other things he has hung up. Drag the line along.</p></div><div class="works" tabindex="0" role="region" aria-label="Projects"><ul>{cloths}</ul></div></section>
 <section><div class="wrap"><div class="body" style="margin:0;max-width:66ch"><h2 style="margin:0">How he got up here</h2><p>In 2023 he opened his first HTML course. By 2025 he was working on a case management system for a police office in Butwal and a platform for a national NGO. Nobody handed him that path. He built it commit by commit, usually well past midnight.</p><p>He works mostly in React, Next.js and TypeScript. SajiloCloud uses none of them. It's Python and plain JavaScript, with no build step, because something you run at home should still open in ten years.</p><p>The projects he's proudest of solve local problems: disaster reports that get through without signal, room hunting on a real map, and a rope between your laptop and your mother's phone.</p></div>
 <dl class="years"><dt>2026 to now</dt><dd><strong>Co-founder, Grooma and YourSarathi</strong><p>Frontend and UI/UX design, with Bibek Bhusal.</p></dd><dt>2025 to 2026</dt><dd><strong>CTO and lead architect, Sajilo Digital</strong><p>Until November 2026.</p></dd><dt>2024 to 2026</dt><dd><strong>Code for Change Rupandehi</strong><p>Tech lead, then vice secretary. Taught React and Git.</p></dd><dt>2021 to 2026</dt><dd><strong>BSc CSIT, Bhairahawa Multiple Campus</strong><p>Graduated April 2026.</p></dd><dt>Prizes</dt><dd><strong>InnovateX National Hackathon, CodeOlympiad 2080 and Girls in ICT Coding Competition</strong><p>Winner of each.</p></dd></dl></div></section>
@@ -265,17 +270,17 @@ def build(url):
     for name, (title, desc, sub) in intro.items():
         text, toc = md((SRC / f"pages/{name}.md").read_text("utf-8"), "../")
         jump = ('<ul class="toc">' + "".join(f'<li><a href="#{s}">{e(t)}</a></li>' for s, t in toc) + "</ul>") if name == "help" else ""
-        put(f"{name}/index.html", page(url, f"{name}/", f"{title} | SajiloCloud", desc, f'<article class="article"><h1>{title}</h1><p class="by">{sub}</p>{jump}<div class="body">{text}</div></article>', current=name))
+        put(f"{name}/index.html", page(url, f"{name}/", f"{title} | SajiloCloud", desc, f'<article class="article">{crumbs("../", dict(help="Guide").get(name, title))}<h1>{title}</h1><p class="by">{sub}</p>{jump}<div class="body">{text}</div></article>', current=name))
     put("blog/index.html", page(url, "blog/", "Blog: home networks, files and the line | SajiloCloud", "Practical articles about sharing files at home, fixing connection problems, home servers, backups and privacy, and how SajiloCloud is made.",
-        f'<section><div class="wrap"><h1>Blog</h1><p class="lead" style="margin-top:1rem">Useful things about home networks, moving files and not losing them. Some of it is about SajiloCloud. Most of it helps even if you never use it.</p>{post_rows(posts, "../", 2)}</div></section>', current="blog",
+        f'<section><div class="wrap">{crumbs("../", "Blog")}<h1>Blog</h1><p class="lead" style="margin-top:1rem">Useful things about home networks, moving files and not losing them. Some of it is about SajiloCloud. Most of it helps even if you never use it.</p><h2 class="shelf">New to this? Read these in order</h2>{post_rows([p for p in posts if "start" in p], "../", 3)}<h2 class="shelf">Everything else</h2>{post_rows([p for p in posts if "start" not in p], "../", 3)}</div></section>', current="blog",
         schema=[{"@type": "Blog", "@id": f"{url}blog/#blog", "name": "SajiloCloud blog", "url": f"{url}blog/", "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "url": f"{url}blog/{p['slug']}/"} for p in posts]}]))
     for n, p in enumerate(posts):
         text, _ = md(p["body"], "../../")
         nxt = posts[(n + 1) % len(posts)]
-        body = f'<article class="article"><h1>{e(p["title"])}</h1><p class="by">By <a href="../../developer/" rel="author">Arun Neupane</a>, <time datetime="{p["date"]}">1 January 2027</time>. {p["minutes"]} min read.</p><div class="answer" data-pegs><p>{e(p["answer"])}</p></div><div class="body">{text}</div><p class="next">Next on the line<br><a href="../{nxt["slug"]}/">{e(nxt["title"])}</a></p></article>'
+        body = f'<article class="article">{crumbs("../../", p["title"], True)}<h1>{e(p["title"])}</h1><p class="by">By <a href="../../developer/" rel="author">Arun Neupane</a>, <time datetime="{p["date"]}">1 January 2027</time>. {p["minutes"]} min read.</p><div class="answer" data-pegs><p>{e(p["answer"])}</p></div><div class="body">{text}</div><p class="next">Next on the line<br><a href="../{nxt["slug"]}/">{e(nxt["title"])}</a></p><p class="row"><a class="btn" href="../">All articles</a><a class="btn" href="../../">Home</a></p></article>'
         put(f"blog/{p['slug']}/index.html", page(url, f"blog/{p['slug']}/", p["title"], p["description"], body, kind="article", current="blog", extra=f'\n<meta property="article:published_time" content="{p["date"]}"><meta property="article:author" content="Arun Neupane">',
             schema=[{"@type": "BlogPosting", "headline": p["title"], "description": p["description"], "abstract": p["answer"], "datePublished": p["date"], "dateModified": p["date"], "url": f"{url}blog/{p['slug']}/", "mainEntityOfPage": f"{url}blog/{p['slug']}/", "image": f"{url}img/og.png", "wordCount": len(p["body"].split()), "author": {"@id": f"{url}developer/#arun"}, "publisher": {"@id": f"{url}developer/#arun"}, "isPartOf": {"@id": f"{url}blog/#blog"}}]))
-    lost = page(url, "404.html", "Nothing is pegged here | SajiloCloud", "That page isn't on the line.", '<section><div id="rope"></div><div class="nothing"><h1>Nothing is pegged here</h1><p>The page may have moved, or never hung here at all. The rope above plays if you pluck it.</p><div class="row"><a class="btn main" href="./">Go to the start</a><a class="btn" href="blog/">Read the blog</a></div></div></section>')
+    lost = page(url, "404.html", "Nothing is pegged here | SajiloCloud", "That page isn't on the line.", current="404", body='<section><div id="rope"></div><div class="nothing"><h1>Nothing is pegged here</h1><p>The page may have moved, or never hung here at all. The rope above plays if you pluck it.</p><div class="row"><a class="btn main" href="./">Go to the start</a><a class="btn" href="help/">Open the guide</a></div></div></section>')
     # A 404 page is served at any depth, so its links have to start from the site's own root.
     put("404.html", lost.replace("<meta charset", f'<base href="{url}"><meta charset', 1).replace('href="#main"', f'href="{url}404.html#main"'))
 

@@ -40,11 +40,37 @@ Arun Neupane, a frontend developer and UI/UX designer from Butwal who lives in K
 
 # Guide
 
+## New here?
+
+Somebody has probably given you an address or a QR code. Open it on any device on the same Wi-Fi, type a name for your device, and you're in. You don't need an account or an app.
+
+These four short articles cover everything else a beginner needs:
+
+- [Set up your first home server](/blog/start-here/), if you're the one running it
+- [Ten everyday jobs, step by step](/blog/everyday-jobs/), if you only want to use it
+- [Who can do what, admin and guests](/blog/admin-and-guests/)
+- [The words, in plain language](/blog/words-explained/)
+
 ## Getting on the line
 
-Everyone has to be on the same Wi-Fi. On the server computer, run `python server.py`. It prints an address such as `http://192.168.1.67:4142` and a QR code. Scan the code with a phone, or type the address into any browser. There's nothing to install on the other devices.
+Everyone has to be on the same Wi-Fi. On the server computer, double-click `Start App` or run `python server.py`. It shows an address such as `http://192.168.1.67:4142`. Type that into any browser, or scan the QR code on the Roof page with a phone.
 
 If the page doesn't open on another device, work through the [connection checklist](/blog/phone-cant-open-the-server/).
+
+## Guests and the admin
+
+Everyone who opens the page is a guest. Whoever types the admin key, in Settings, is the admin on that device for twelve hours.
+
+| What | Guest | Admin |
+|---|---|---|
+| See, upload, change and download files | Yes | Yes |
+| Delete to the wash bucket, and get things back | Yes | Yes |
+| Sheet, note, chores, links and throwing | Yes | Yes |
+| Erase things for good | No | Yes |
+| Open hidden folders | No | Yes |
+| See device addresses, and lock a device out | No | Yes |
+
+The owner can change what guests may do. [The full explanation](/blog/admin-and-guests/) shows how, and [these ready-made settings](/blog/settings-for-home-class-office/) suit a family, a class or an office.
 
 ## Files
 
@@ -90,7 +116,7 @@ Add a chore and everyone sees it. Peg the box when it's done, or swipe right on 
 
 Each window is a device that has used the server, and lit ones are here now. The tanks show how full the disk, memory and processor are. Below them is a list of recent changes.
 
-Sign in as admin with the `admin_key` from `config.json` to see addresses, lock a device out, open hidden folders and empty the bucket.
+Sign in as admin to see addresses and lock a device out.
 
 ## Keys
 
@@ -128,6 +154,356 @@ On an iPhone, open the page in Safari, tap Share, then "Add to Home Screen". On 
 ## Make it calmer
 
 Settings has switches for sounds, vibration, movement and the clothes-peg pointer, and lets you choose day, night or following the sun. If your device asks for reduced motion, the line already holds still.
+
+# Your first home server, for people who have never made one
+
+You need one Windows, Mac or Linux computer and a phone on the same Wi-Fi. Install Python, download SajiloCloud, install its four helper packages, then start it. Your phone opens it by scanning a QR code. It takes about fifteen minutes, and only once.
+
+A server sounds like a cold room full of blinking lights. It's only a computer that answers when another device asks it for something. Yours can be the laptop you're reading this on.
+
+Only one computer needs setting up. Phones, tablets and other laptops just open a web page.
+
+## Before you begin
+
+- A computer that can stay on while people use it.
+- A phone on the same Wi-Fi as that computer.
+- Permission to use SajiloCloud. It isn't free software, so [write to Arun](mailto:arunneupane0000@gmail.com) first and say what you'd like to use it for.
+
+## 1. Install Python
+
+Python is the language SajiloCloud is written in. Your computer needs it to run the program.
+
+1. Go to [python.org](https://www.python.org/downloads/) and press the big download button.
+2. Open the file you downloaded.
+3. On Windows, tick **Add Python to PATH** at the bottom of the first window. This is the step most people miss.
+4. Press **Install Now** and wait for it to finish.
+
+## 2. Download SajiloCloud
+
+1. Open the [project page](https://github.com/arundada9000/python-home-server).
+2. Press the green **Code** button, then **Download ZIP**.
+3. Right-click the downloaded file and choose **Extract All**. Put it somewhere you'll find again, such as Documents.
+
+## 3. Install the helper packages
+
+Open the extracted folder until you can see a file called `server.py`. Right-click an empty part of the folder and choose **Open in Terminal**. A window with text appears. Type this and press Enter:
+
+```
+pip install -r requirements.txt
+```
+
+Lines scroll past for a minute. That's normal. This is the only step that needs the internet.
+
+## 4. Start it
+
+On Windows, double-click **Start App** in the same folder. A small window opens with a button that says "Put it on the line". Press it. When a window in the little town lights up, your server is running.
+
+On a Mac or Linux, type `python3 server.py` in the terminal instead.
+
+If Windows asks about network access, tick **Private networks** and allow it. If you say no, your phone won't be able to connect.
+
+## 5. Open it on your phone
+
+The small window shows an address like `http://192.168.1.67:4142`. Type it into your phone's browser exactly, including `http://`.
+
+Typing it once is enough. Press "Open it" on the computer, go to **Roof**, and there's a QR code other phones can scan with the camera.
+
+## 6. Move your first photo
+
+1. On the phone, press the blue basket at the bottom.
+2. Choose **Choose files**, then pick a photo.
+3. Look at the computer. The photo is already hanging there.
+
+That's the whole idea. It works the other way too, and with any kind of file.
+
+## Where are my files, really?
+
+In a folder called `Home`, next to `server.py`. They're ordinary files. Anything you copy into that folder shows up in the app, and anything you upload lands there.
+
+## Turning it off
+
+Press "Take it down" in the small window. Nobody can reach your files while it's off, and nothing is lost. Closing the small window doesn't stop the server.
+
+## What to read next
+
+If you're going to share this with other people, read [what guests can do and what the admin can do](/blog/admin-and-guests/). If a word confused you, [here it is in plain language](/blog/words-explained/). If the phone won't connect, [this checklist](/blog/phone-cant-open-the-server/) finds the reason.
+
+
+# Admin and guests: who can do what in SajiloCloud
+
+Everyone who opens SajiloCloud is a guest. Guests can see, upload, change and delete shared files, but can't erase them for good. The admin is whoever types the admin key. The admin can also erase files for good, open hidden folders, see device addresses and lock devices out.
+
+There are only two kinds of people here. There are no accounts, no sign-up and no list of members.
+
+**A guest** is anyone who opens the page. They don't need a password. If they're on your Wi-Fi, they're in.
+
+**The admin** is someone who has typed the admin key on that device. Usually that's the person who set the server up.
+
+## Who can do what
+
+This is how it works before you change anything.
+
+| What | Guest | Admin |
+|---|---|---|
+| See, open and download files | Yes | Yes |
+| Upload files and folders | Yes | Yes |
+| Rename, move and copy, edit text files | Yes | Yes |
+| Put things in the wash bucket, and take them out | Yes | Yes |
+| Use the sheet, the note, chores, links and throwing | Yes | Yes |
+| See who is here, by name | Yes | Yes |
+| Erase things for good, or empty the bucket | No | Yes |
+| See and open hidden folders | No | Yes |
+| See each device's address and how much it moved | No | Yes |
+| Lock a device out, or let it back in | No | Yes |
+| See sign-ins and wrong keys in the activity list | No | Yes |
+
+A guest can delete a file, but it only goes to the wash bucket. Anyone can hang it back up. That's why a mistake by a child or a tired uncle isn't a disaster.
+
+## Set your admin key
+
+The key is a password you choose. It lives in a settings file on the server computer.
+
+1. In the SajiloCloud folder, look for `config.json`. If there isn't one, make a copy of `config.json.example` and name it `config.json`.
+2. Open it with Notepad.
+3. Find the line that starts with `"admin_key"` and put your own words between the quotes:
+
+```
+"admin_key": "three long random words",
+```
+
+4. Save the file, then stop and start the server.
+
+Keep the quotes and the comma. A missing one is the usual reason a settings file stops working. If that happens, the server tells you when it starts and uses its normal settings.
+
+If you never set a key, the server makes a new one each time it starts and shows it in its own window.
+
+## Sign in
+
+1. Open **Settings**. It's the little window with a face, at the top right.
+2. Press **Sign in as admin**.
+3. Type the key and press **Unlock**.
+
+Only that browser becomes the admin. Your phone and your laptop each need to sign in. After twelve hours, or when the server restarts, you're a guest again.
+
+Sign out when you've finished on somebody else's device. Six wrong keys in a minute makes that device wait.
+
+## What to do with it
+
+**Empty the bucket.** Deleted files still take up space. Open the wash bucket and press **Empty it**. This can't be undone.
+
+**Lock a device out.** Go to **Roof**, press the window of that device, and choose **Lock out**. To undo it, press it again and choose **Let back in**.
+
+**Keep a folder to yourself.** Add its name to `hidden_folders` in the same settings file, like this:
+
+```
+"hidden_folders": ["useful-info", "Papers"],
+```
+
+Guests won't see it, find it in search, or open it with a link. It isn't encrypted though, so anyone using the server computer itself can still open it.
+
+## Change what guests can do
+
+There are four switches in `config.json`. Write `true` for yes and `false` for no, then restart the server.
+
+```
+"guests": { "upload": true, "edit": true, "delete": true, "purge": false }
+```
+
+| Switch | What guests may do |
+|---|---|
+| `upload` | Add files |
+| `edit` | Rename, move, copy, make folders, save text, change links and chores |
+| `delete` | Use the wash bucket |
+| `purge` | Erase things for good |
+
+These switches don't cover the sheet, the note, throwing or notes left on a file. Guests can always use those. Ready-made settings for a family, a class and an office are in [the next article](/blog/settings-for-home-class-office/).
+
+## Two honest limits
+
+Names aren't proof. Anyone can call their device "Mum". And locking out works by address, so it stops most people but not somebody determined. If a person shouldn't be there at all, change the Wi-Fi password.
+
+
+# Server, port, IP address: the words, in plain language
+
+A server is a computer that answers requests. An IP address is its house number on your Wi-Fi, and a port is the door to knock on. So http://192.168.1.67:4142 means "go to house 192.168.1.67 and knock on door 4142".
+
+You don't need these to use SajiloCloud. You need them when something goes wrong and the instructions assume you already know.
+
+## The place
+
+**Network.** All the devices joined to one router. Think of a street.
+
+**Router.** The box with the lights. It passes messages between the devices on your street, and to the internet if you have it.
+
+**Wi-Fi and internet.** Two different things. Wi-Fi joins your devices to the router. The internet joins the router to the rest of the world. Wi-Fi still works when the internet is down.
+
+**LAN.** Short for local area network. Another name for your street.
+
+## The address
+
+**IP address.** A device's house number, such as `192.168.1.67`. Home addresses usually start with 192.168 or 10. The router hands them out, and it may give a device a different one later.
+
+**Port.** A numbered door on that house. One computer can run several programs, and each waits behind its own door. SajiloCloud normally uses door 4142.
+
+**localhost.** "This very device." On the server computer it means the server. On your phone it means your phone, which is why it doesn't work there.
+
+**http and https.** The language browsers speak. The `s` means the conversation is locked so others on the Wi-Fi can't listen. SajiloCloud uses plain `http` until you [turn on https](/blog/https-on-a-home-network/).
+
+**QR code.** An address drawn as a square. Your camera reads it so you don't have to type.
+
+## The computer
+
+**Server.** A computer, or a program on it, that answers when asked. Here it's whichever computer runs SajiloCloud.
+
+**Browser.** The app you read web pages with. Chrome, Safari, Edge and Firefox are browsers.
+
+**Terminal.** A window where you type instructions to the computer instead of clicking. PowerShell is the one on Windows.
+
+**Firewall.** A guard that decides which messages may reach your computer. If it turns your phone away, the page never loads.
+
+**config.json.** SajiloCloud's settings, in a plain text file. Notepad can open it.
+
+## The people
+
+**Guest.** Anyone who opens the page without the admin key.
+
+**Admin.** Anyone who has typed the key. [Here's what each can do](/blog/admin-and-guests/).
+
+## Put it together
+
+`http://192.168.1.67:4142` says: speak http, go to house 192.168.1.67, knock on door 4142. Leave out the door and you'll knock on number 80, where there may be nobody home.
+
+
+# Good settings for a family, a classroom and a small office
+
+For a family, keep the normal settings. For a classroom, turn off editing and deleting for guests so students can only add and download. For an office where people only collect documents, turn off uploading as well. In every case, set your own admin key.
+
+Everything here goes in `config.json`, next to `server.py`. If you've never opened that file, [this explains how](/blog/admin-and-guests/#set-your-admin-key). Restart the server after each change.
+
+## A family
+
+You trust each other, and mistakes are more likely than mischief.
+
+```
+{
+  "admin_key": "choose your own",
+  "guests": { "upload": true, "edit": true, "delete": true, "purge": false }
+}
+```
+
+Everybody can do everything except erase for good. Once a month, sign in and empty the bucket.
+
+It helps to make a folder for each person and one called Everyone. They aren't private. They just keep the line tidy.
+
+## A classroom
+
+Thirty people need the worksheet, and nobody should be able to rename it.
+
+```
+{
+  "admin_key": "choose your own",
+  "guests": { "upload": true, "edit": false, "delete": false, "purge": false },
+  "hidden_folders": ["Answers", "Marks"],
+  "max_upload_mb": 200
+}
+```
+
+- Students can download, and hand work in by uploading.
+- They can't change or delete what's there.
+- "Answers" and "Marks" can't be seen until you sign in.
+- No single file can be larger than 200 MB.
+
+Students can see each other's uploads. If that matters, collect private work some other way. And try it with one student's phone before the lesson, because school Wi-Fi often stops devices from seeing each other.
+
+## A small office or a shop
+
+One person puts documents up. Everybody else takes them down.
+
+```
+{
+  "admin_key": "choose your own",
+  "guests": { "upload": false, "edit": false, "delete": false, "purge": false }
+}
+```
+
+Sign in on the computer that adds the files. Chores and links become read-only for everyone else. Visitors should be on a guest Wi-Fi network, not the one the server is on.
+
+Don't use this for medical, legal or payment records. It has no accounts, so it can't tell you who opened what.
+
+## Check that it worked
+
+Don't trust a settings file until you've seen it work.
+
+1. Restart the server.
+2. Open the app on a phone that isn't signed in.
+3. Try the thing you turned off. You should see a message that says the owner hasn't allowed it.
+4. Sign in as admin on your computer and do the same thing. It should work.
+
+If nothing changed, look at the server's window or at `data/server.log`. A missing comma or quote makes it ignore the whole file, and it says so when it starts.
+
+
+# Ten everyday jobs, step by step
+
+To send a file, upload it and the other person opens the same page to download it. To hand it straight to one person, press and hold it, or right-click it, and choose "Throw to a neighbour". Deleted files wait in the wash bucket, where "Hang back up" returns them.
+
+Each of these takes under a minute. "Press and hold" is for phones, and "right-click" is the same thing on a computer.
+
+## 1. Move a photo from the phone to the computer
+
+1. On the phone, press the blue basket, then **Choose files**.
+2. Pick one photo or many.
+3. On the computer, open the same page and click the photo. Press the download button to keep a copy.
+
+## 2. Move a file from the computer to the phone
+
+1. Drag the file from your desktop onto the page.
+2. On the phone, press and hold it, then choose **Download**.
+
+## 3. Hand something to one person
+
+1. Press and hold the file, or right-click it.
+2. Choose **Throw to a neighbour**, then pick their window.
+
+They need to have the page open. It appears on their screen, and they decide whether to open it.
+
+## 4. Send a whole folder
+
+On a computer, drag the folder onto the page. To take a folder down, right-click it and choose **Download as zip**. A zip is one file with the whole folder inside. Double-click it to open it.
+
+## 5. Hand over a very large video
+
+Upload it the normal way and keep the page open. If the Wi-Fi drops, it waits and carries on. If you closed the page by mistake, choose the same file again and it continues from where it stopped.
+
+## 6. Get back something you deleted
+
+Just now? Press **Undo**. Earlier? Press the bucket button, find it, and choose **Hang back up**. It returns to the folder it came from.
+
+## 7. Send a link, a password or an address
+
+1. Go to **Roof** and press **Throw a message**.
+2. Paste the text and choose who gets it.
+
+Messages aren't saved on the server. For things people ask for every week, such as a bill number, use **Links** and press **Pin something** instead.
+
+## 8. Write a shopping list together
+
+Open **Note** on two phones and type. Both people can write at the same moment. In the shop you won't have the home Wi-Fi, so press **Copy everything** before you leave.
+
+## 9. Remind everybody to fill the water tank
+
+1. Go to **Chores**, type it, and press **Add**.
+2. Press the bell and choose a time.
+
+It rings on every device that has SajiloCloud open then. A closed page can't ring.
+
+## 10. Put it on your phone's home screen
+
+On an iPhone, open the page in Safari, press Share, then **Add to Home Screen**. On Android, open the browser's menu and choose **Add to Home screen**. After that, it opens like any other app.
+
+## When you're lost
+
+Press the cloud at the top left to go back to your files. On a computer, press `?` to see every shortcut. On a phone, press **More**, then **How to do things**.
+
 
 # Nine things in SajiloCloud that are easy to miss
 

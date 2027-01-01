@@ -15,6 +15,11 @@ Licence: proprietary. The source is public to read, but any use needs written pe
 
 ## Articles
 
+- [Your first home server, for people who have never made one](https://arundada9000.github.io/python-home-server/blog/start-here/): From nothing to a photo moving between your phone and your computer. Every click is explained, and no experience is needed.
+- [Admin and guests: who can do what in SajiloCloud](https://arundada9000.github.io/python-home-server/blog/admin-and-guests/): A plain table of what everybody on your Wi-Fi can do, what needs the admin key, how to sign in and out, and how to change the rules.
+- [Server, port, IP address: the words, in plain language](https://arundada9000.github.io/python-home-server/blog/words-explained/): Sixteen words you meet when you share files at home, each explained in a sentence or two with something from a real house.
+- [Good settings for a family, a classroom and a small office](https://arundada9000.github.io/python-home-server/blog/settings-for-home-class-office/): Three ready-made settings files you can copy, with the reason for each choice, plus how to check that they work.
+- [Ten everyday jobs, step by step](https://arundada9000.github.io/python-home-server/blog/everyday-jobs/): Send a photo, hand over a huge video, get back something you deleted, share a Wi-Fi password and more. Short steps for the phone and the computer.
 - [Nine things in SajiloCloud that are easy to miss](https://arundada9000.github.io/python-home-server/blog/nine-things-people-miss/): Throwing a file to one person, pasting a screenshot, dragging files out to the desktop, hanging the drawing with your files, and other small things worth knowing.
 - [Send files between a phone and a computer over Wi-Fi, with no internet](https://arundada9000.github.io/python-home-server/blog/share-files-over-wifi-without-internet/): Four ways to move files across your own Wi-Fi when there is no cable and no connection, what each one is good at, and the one setting that usually breaks them.
 - [The phone can't open the server. Check these, in this order](https://arundada9000.github.io/python-home-server/blog/phone-cant-open-the-server/): A short checklist for when a home server works on its own computer and nowhere else. Address, port, Windows Firewall, router isolation and .local names.

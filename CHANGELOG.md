@@ -32,7 +32,7 @@ Update if you ran version 1, and change your admin key.
 - The Roof page: who's here, disk, memory, recent changes, and locking a device out.
 - Settings for what guests may do, a size limit, and HTTPS.
 - Installing as an app, with an offline page, plus drawn pages for errors and missing files.
-- A website with a guide, nine articles, and developer, privacy and terms pages.
+- A website with a guide, fourteen articles, and developer, privacy and terms pages.
 - Automated tests for files, security, live tools and pages.
 
 ### Changed

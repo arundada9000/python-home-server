@@ -1,8 +1,34 @@
+## New here?
+
+Somebody has probably given you an address or a QR code. Open it on any device on the same Wi-Fi, type a name for your device, and you're in. You don't need an account or an app.
+
+These four short articles cover everything else a beginner needs:
+
+- [Set up your first home server](/blog/start-here/), if you're the one running it
+- [Ten everyday jobs, step by step](/blog/everyday-jobs/), if you only want to use it
+- [Who can do what, admin and guests](/blog/admin-and-guests/)
+- [The words, in plain language](/blog/words-explained/)
+
 ## Getting on the line
 
-Everyone has to be on the same Wi-Fi. On the server computer, run `python server.py`. It prints an address such as `http://192.168.1.67:4142` and a QR code. Scan the code with a phone, or type the address into any browser. There's nothing to install on the other devices.
+Everyone has to be on the same Wi-Fi. On the server computer, double-click `Start App` or run `python server.py`. It shows an address such as `http://192.168.1.67:4142`. Type that into any browser, or scan the QR code on the Roof page with a phone.
 
 If the page doesn't open on another device, work through the [connection checklist](/blog/phone-cant-open-the-server/).
+
+## Guests and the admin
+
+Everyone who opens the page is a guest. Whoever types the admin key, in Settings, is the admin on that device for twelve hours.
+
+| What | Guest | Admin |
+|---|---|---|
+| See, upload, change and download files | Yes | Yes |
+| Delete to the wash bucket, and get things back | Yes | Yes |
+| Sheet, note, chores, links and throwing | Yes | Yes |
+| Erase things for good | No | Yes |
+| Open hidden folders | No | Yes |
+| See device addresses, and lock a device out | No | Yes |
+
+The owner can change what guests may do. [The full explanation](/blog/admin-and-guests/) shows how, and [these ready-made settings](/blog/settings-for-home-class-office/) suit a family, a class or an office.
 
 ## Files
 
@@ -48,7 +74,7 @@ Add a chore and everyone sees it. Peg the box when it's done, or swipe right on 
 
 Each window is a device that has used the server, and lit ones are here now. The tanks show how full the disk, memory and processor are. Below them is a list of recent changes.
 
-Sign in as admin with the `admin_key` from `config.json` to see addresses, lock a device out, open hidden folders and empty the bucket.
+Sign in as admin to see addresses and lock a device out.
 
 ## Keys
 
